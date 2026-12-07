@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2f2721">
+<meta name="description" content="街角时光修理店 —— 治愈系轻经营 + 碎片化叙事 H5 试玩 Demo">
+<title>街角时光修理店 · 试玩版</title>
+<style>
+/* ==========================================================
+   街角时光修理店 · 试玩版样式
+   竖屏优先 · 宽屏自适应 · 暖木治愈色
+   ========================================================== */
+
+:root {
+  --ink: #3a2f26;
+  --ink-2: #6b5b4a;
+  --ink-3: #94867a;
+  --line: #e5d8c6;
+  --paper: #fbf5ea;
+  --paper-2: #f5ece0;
+  --card: #fffdf8;
+  --wood: #8a6242;
+  --wood-deep: #5b3f2b;
+  --clay: #c07333;
+  --clay-soft: #e0a06a;
+  --green: #7c9a76;
+  --shadow: 0 2px 10px rgba(90, 66, 44, .08);
+  --shadow-lg: 0 10px 30px rgba(70, 50, 32, .18);
+  --r: 14px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #efe4d3;
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(1200px 600px at 20% 0%, #f7ecdc 0%, #e6d7c1 60%, #dccbb2 100%);
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------------- 外壳 ---------------- */
+.app-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 1000px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* ---------------- 顶栏 ---------------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  background: linear-gradient(180deg, #4a3527, #3a2a1f);
+  color: #f7ead6;
+  flex: none;
+  z-index: 20;
+}
+.tb-shop { display: flex; flex-direction: column; line-height: 1.2; margin-right: auto; min-width: 0; }
+.tb-shop b { font-size: 14px; font-weight: 700; letter-spacing: .5px; }
+.tb-shop span { font-size: 11px; color: #cdb69a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .14);
+  white-space: nowrap;
+}
+.pill b { font-weight: 700; }
+.pill.coin { color: #ffd9a0; }
+.pill.energy { color: #c8e6c2; }
+
+/* ---------------- 内容区 ---------------- */
+.screen {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 12px 18px;
+  scrollbar-width: none;
+}
+.screen::-webkit-scrollbar { display: none; }
+
+/* ---------------- 底栏 ---------------- */
+.tabbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #fffaf1;
+  border-top: 1px solid var(--line);
+  padding-bottom: var(--safe-b);
+  z-index: 20;
+}
+.tabbar button {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  font-size: 11px;
+  padding: 8px 0 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: color .16s;
+}
+.tabbar button .ico { font-size: 18px; line-height: 1; filter: grayscale(.6); transition: filter .16s, transform .16s; }
+.tabbar button.on { color: var(--clay); font-weight: 700; }
+.tabbar button.on .ico { filter: none; transform: translateY(-1px); }
+.tabbar .badge {
+  position: absolute;
+  top: 3px;
+  right: 50%;
+  margin-right: -22px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #d2603a;
+  color: #fff;
+  font-size: 9px;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* ---------------- 通用 ---------------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 12px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.card.plain { background: #fdf8ef; }
+.card-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.card-head h2 { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); }
+.card-head .more { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin: 14px 2px 8px;
+}
+.section-title .aside { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--ink-3); }
+
+.row { display: flex; align-items: center; }
+.row.wrap { flex-wrap: wrap; }
+.grow { flex: 1 1 auto; }
+.mt8 { margin-top: 8px; }
+.mt12 { margin-top: 12px; }
+.tiny { font-size: 11px; line-height: 1.5; }
+.small { font-size: 13px; }
+.muted { color: var(--ink-3); }
+.center { text-align: center; }
+
+.btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff8ec;
+  background: linear-gradient(180deg, #b8763c, #a4642f);
+  box-shadow: 0 2px 0 #82501f, 0 4px 12px rgba(140, 86, 40, .22);
+  transition: transform .1s, filter .16s;
+}
+.btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #82501f; }
+.btn:disabled { filter: grayscale(.5); opacity: .65; box-shadow: none; }
+.btn.wide { width: 100%; }
+.btn.sm { padding: 6px 12px; font-size: 12px; border-radius: 9px; }
+.btn.soft { background: #f0e2ce; color: var(--ink-2); box-shadow: none; }
+.btn.ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line); box-shadow: none; }
+
+.progress {
+  height: 7px;
+  border-radius: 999px;
+  background: #ece0cf;
+  overflow: hidden;
+  margin: 7px 0 0;
+}
+.progress > b {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d9a06a, #c07333);
+  transition: width .25s ease;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f0e6d6;
+  color: var(--ink-2);
+  border: 1px solid #e6d8c3;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0; }
+.tag.hot { background: #fbe6cf; color: #a35f22; border-color: #f0cfa8; }
+
+.chip {
+  border: 1px solid var(--line);
+  background: #fdf8ef;
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+.chip.on { background: #4a3527; color: #f7ead6; border-color: #4a3527; }
+
+/* ---------------- 店铺场景 ---------------- */
+.shop-scene {
+  position: relative;
+  width: 100%;
+  height: 176px;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid #dccbb2;
+  box-shadow: inset 0 0 40px rgba(120, 90, 60, .12);
+  margin-bottom: 10px;
+}
+.scene-wall { position: absolute; inset: 0 0 32% 0; }
+.scene-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; }
+.scene-sign {
+  position: absolute;
+  left: 50%;
+  top: 16px;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .18);
+  border: 1px solid rgba(0, 0, 0, .15);
+  white-space: nowrap;
+}
+.scene-window {
+  position: absolute;
+  left: 16px;
+  top: 54px;
+  width: 62px;
+  height: 52px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #dbe9ef, #aecbd8);
+  border: 3px solid #7a5a3c;
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, .7);
+}
+.scene-window::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #7a5a3c;
+  transform: translateX(-50%);
+}
+.scene-lamp {
+  position: absolute;
+  right: 16px;
+  top: 54px;
+  font-size: 22px;
+  filter: grayscale(.35) opacity(.75);
+  transition: filter .2s;
+}
+.scene-lamp.on { filter: drop-shadow(0 0 10px rgba(255, 200, 90, .95)); }
+.scene-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  width: 54%;
+  height: 44px;
+  border-radius: 6px 6px 3px 3px;
+  border: 2px solid;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .12);
+}
+.scene-prop {
+  position: absolute;
+  font-size: 20px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .12));
+}
+.scene-prop.p1 { left: 12%; bottom: 34px; }
+.scene-prop.p2 { right: 14%; bottom: 34px; }
+.scene-prop.p3 { right: 30%; bottom: 96px; font-size: 16px; }
+.scene-plaque {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  color: var(--ink-2);
+}
+
+/* ---------------- 首页 ---------------- */
+.shop-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.shop-stats .stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.shop-stats .stat b { display: block; font-size: 17px; color: var(--clay); line-height: 1.2; }
+.shop-stats .stat span { font-size: 10px; color: var(--ink-3); }
+
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 10px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow);
+}
+.guest .avatar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  border-radius: 50%;
+  background: #f4e9d8;
+  border: 1px solid #e8dac6;
+}
+.guest .info { flex: 1 1 auto; min-width: 0; }
+.guest .info b { font-size: 13px; }
+.guest .info > span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- 修复过程 ---------------- */
+.repair-wrap { display: flex; flex-direction: column; gap: 8px; }
+.repair-head { display: flex; align-items: center; gap: 8px; }
+.repair-head .step {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a4642f;
+  background: #fbeada;
+  border: 1px solid #f0d3b4;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 44vh, 360px);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 38%, #fffdf6 0%, #f3e7d5 62%, #e7d8c2 100%);
+  border: 1px solid #e2d2bb;
+  box-shadow: inset 0 2px 18px rgba(120, 90, 60, .14);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  margin-top: 4px;
+}
+.stage .glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 168, .55), rgba(255, 226, 168, 0));
+  pointer-events: none;
+}
+.stage .item-emoji {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  font-size: 62px;
+  filter: drop-shadow(0 6px 8px rgba(90, 60, 30, .22));
+  pointer-events: none;
+}
+.stage .item-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+.stage .hint {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: #8a6b46;
+  background: rgba(255, 250, 240, .82);
+  border: 1px solid #ecdcc6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+/* 擦拭污渍 */
+.stage .dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #b9a189, #8a725a 70%, #6f5945);
+  box-shadow: 0 1px 4px rgba(80, 60, 40, .35);
+  opacity: .92;
+  transition: opacity .2s, transform .2s;
+  z-index: 4;
+}
+.stage .dot.gone { opacity: 0; transform: scale(.3); }
+
+/* 裂缝 */
+.stage .crack {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a5a2f;
+  background: rgba(255, 248, 236, .95);
+  border: 2px dashed #c79a67;
+  transition: transform .12s, opacity .18s, background .18s;
+  z-index: 5;
+}
+.stage .crack.glued {
+  border-style: solid;
+  border-color: var(--green);
+  background: #eef5ea;
+  color: var(--green);
+  transform: scale(.86);
+}
+
+/* 拼接 */
+.stage.stage-puzzle { background: radial-gradient(circle at 50% 40%, #fdf7ec 0%, #f0e4d1 70%, #e5d6bf 100%); }
+.stage .slot {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #b09b7f;
+  background: rgba(255, 255, 255, .55);
+  border: 2px dashed #c9b294;
+  z-index: 3;
+}
+.stage .piece {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  color: #6f5233;
+  background: linear-gradient(180deg, #fffaf0, #f3e5d0);
+  border: 2px solid #cdae87;
+  box-shadow: 0 3px 6px rgba(110, 80, 50, .22);
+  cursor: grab;
+  touch-action: none;
+  z-index: 5;
+  transition: box-shadow .16s, transform .12s;
+}
+.stage .piece.dragging { cursor: grabbing; box-shadow: 0 10px 18px rgba(110, 80, 50, .32); z-index: 7; }
+.stage .piece.placed {
+  background: linear-gradient(180deg, #eef6e6, #dcebd2);
+  border-color: var(--green);
+  color: var(--green);
+  box-shadow: none;
+}
+
+/* 亮灯 */
+.stage .bulbs {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 16px;
+  z-index: 5;
+}
+.stage .bulb {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: rgba(255, 255, 255, .7);
+  border: 2px solid #d8c3a4;
+  filter: grayscale(1) opacity(.5);
+  transition: filter .16s, transform .12s, border-color .16s;
+}
+.stage .bulb.on {
+  filter: drop-shadow(0 0 12px rgba(255, 196, 84, .95));
+  border-color: #e8b25c;
+  transform: translateY(-2px);
+}
+
+/* 打磨 */
+.stage .polish-zone {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  border: 3px dashed rgba(217, 140, 74, .45);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: #a9885f;
+  background: radial-gradient(circle, rgba(255, 240, 214, .8), rgba(255, 240, 214, 0));
+  z-index: 4;
+  pointer-events: none;
+}
+.stage .polish-ring {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 226, 160, .9), rgba(255, 245, 220, .25) 60%, rgba(255, 245, 220, 0) 72%);
+  opacity: .1;
+  transition: opacity .18s;
+  pointer-events: none;
+  z-index: 3;
+}
+.stage.done { box-shadow: inset 0 2px 18px rgba(120, 90, 60, .14), 0 0 0 3px rgba(124, 154, 118, .28); }
+
+/* 结算 */
+.result-stars {
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 4px;
+  color: #e0a53c;
+  line-height: 1.1;
+  margin: 2px 0 4px;
+}
+.result-stars .off { color: #e2d7c6; }
+
+/* ---------------- 弹窗 ---------------- */
+.modal-layer {
+  position: fixed;
+  inset: 0;
+  background: rgba(46, 34, 24, .46);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 100;
+}
+.modal-layer[hidden] { display: none; }
+.modal {
+  width: 100%;
+  max-width: 380px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #fffdf7, #fbf3e6);
+  border: 1px solid #e8d8c1;
+  border-radius: 18px;
+  padding: 18px 16px 14px;
+  box-shadow: var(--shadow-lg);
+  animation: pop .22s ease;
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(10px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.modal h3 { margin: 0 0 2px; font-size: 16px; letter-spacing: .5px; }
+.modal .m-sub { margin: 0 0 10px; font-size: 12px; color: var(--clay); }
+.modal .m-body { font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+.modal .m-actions { display: flex; gap: 8px; margin-top: 14px; }
+.modal .m-actions .btn { flex: 1 1 0; }
+
+.story-dialog {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4b3a2a;
+  background: #f7eddd;
+  border-left: 3px solid var(--clay-soft);
+  border-radius: 4px 10px 10px 4px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+.story-dialog b { display: block; margin: 2px 0 4px; }
+
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice {
+  text-align: left;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+  transition: border-color .16s, transform .1s;
+}
+.choice:active { transform: scale(.99); border-color: var(--clay-soft); }
+
+/* ---------------- 装扮 ---------------- */
+.decor-rooms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.slot-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .16s, box-shadow .16s;
+}
+.slot-card .ico { font-size: 20px; line-height: 1.3; }
+.slot-card .lab { font-size: 11px; color: var(--ink-2); font-weight: 700; }
+.slot-card .val { font-size: 10px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-card.open { border-color: var(--clay-soft); box-shadow: 0 0 0 2px rgba(224, 160, 106, .25); }
+
+.part-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+.part {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 4px;
+  text-align: center;
+  background: #fffdf8;
+  cursor: pointer;
+  transition: border-color .16s;
+}
+.part .ico { font-size: 22px; line-height: 1.3; }
+.part .nm { font-size: 11px; color: var(--ink-2); }
+.part .pz { font-size: 10px; color: var(--clay); margin-top: 2px; }
+.part .lock { font-size: 10px; color: #b3a394; margin-top: 2px; }
+.part.equipped { border-color: var(--green); background: #f2f8ee; box-shadow: 0 0 0 2px rgba(124, 154, 118, .18); }
+.part.equipped .pz { color: var(--green); }
+.part.locked { opacity: .62; }
+
+/* ---------------- 图鉴 / 成就 ---------------- */
+.collection-head { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
+.collection-head::-webkit-scrollbar { display: none; }
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.story {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform .12s, border-color .16s;
+}
+.story:active { transform: scale(.985); }
+.story .sno { font-size: 10px; color: #b3a08a; letter-spacing: .3px; }
+.story .stitle { font-size: 13px; font-weight: 700; color: var(--ink); margin: 2px 0 3px; }
+.story .squote {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story.rare { border-color: #e9cfa6; background: linear-gradient(180deg, #fffdf6, #fdf3e2); }
+.story.rare .stitle { color: #a4642f; }
+.story.locked { background: #f6efe4; border-style: dashed; cursor: default; opacity: .8; }
+.story.locked .stitle { color: #b7a794; }
+
+.ach {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-bottom: 7px;
+}
+.ach .ic { font-size: 20px; filter: grayscale(.8) opacity(.6); }
+.ach.done { border-color: #d8e6cf; background: #f7fbf3; }
+.ach.done .ic { filter: none; }
+.ach .txt { flex: 1 1 auto; min-width: 0; }
+.ach .txt b { display: block; font-size: 12.5px; }
+.ach .txt span { font-size: 11px; color: var(--ink-3); line-height: 1.4; display: block; }
+.ach .pg { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+.ach.done .pg { color: var(--green); font-weight: 700; }
+
+/* ---------------- 今日 ---------------- */
+.signin-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+}
+.signin-grid .si {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 5px 1px;
+  text-align: center;
+  background: #fffdf8;
+}
+.signin-grid .si .d { font-size: 9px; color: var(--ink-3); }
+.signin-grid .si .r { font-size: 11px; color: var(--clay); font-weight: 700; }
+.signin-grid .si.today { border-color: var(--clay-soft); box-shadow: 0 0 0 2px rgba(224, 160, 106, .22); }
+.signin-grid .si.got { background: #f2f8ee; border-color: #d8e6cf; }
+.signin-grid .si.got .r { color: var(--green); }
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-bottom: 7px;
+}
+.task.done { border-color: #d8e6cf; background: #f9fcf6; }
+.task .t-txt { flex: 1 1 auto; min-width: 0; }
+.task .t-txt b { display: block; font-size: 12.5px; }
+.task .t-txt span { font-size: 11px; color: var(--ink-3); }
+
+/* ---------------- Toast ---------------- */
+.toast-wrap {
+  position: fixed;
+  left: 50%;
+  top: 64px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  z-index: 200;
+  pointer-events: none;
+  width: max-content;
+  max-width: 86vw;
+}
+.toast {
+  background: rgba(58, 42, 30, .92);
+  color: #fdf3e2;
+  font-size: 12.5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(50, 34, 20, .28);
+  animation: toastIn .2s ease;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------- 宽屏自适应 ---------------- */
+.side-note { display: none; }
+
+@media (min-width: 760px) {
+  .app-shell { padding: 24px; gap: 40px; }
+  .phone {
+    max-width: 420px;
+    height: min(900px, 94vh);
+    max-height: none;
+    border-radius: 26px;
+    box-shadow: 0 24px 60px rgba(70, 48, 28, .28), 0 0 0 8px #fffaf1, 0 0 0 9px #e3d3bd;
+    border: 1px solid #e3d3bd;
+  }
+  .topbar { padding-top: 20px; border-radius: 26px 26px 0 0; }
+  .tabbar { border-radius: 0 0 26px 26px; }
+
+  .side-note { display: block; width: 300px; color: #4a3726; }
+  .side-note h1 {
+    font-size: 26px;
+    margin: 0 0 6px;
+    letter-spacing: 2px;
+    color: #3a2a1c;
+  }
+  .side-sub { margin: 0 0 16px; font-size: 12.5px; color: #8a745c; letter-spacing: .6px; }
+  .side-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 2; color: #5e4a37; }
+  .side-list b { color: #a4642f; }
+  .side-tip {
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: #8a745c;
+    background: rgba(255, 255, 255, .5);
+    border: 1px dashed #d9c6ab;
+    border-radius: 10px;
+    padding: 8px 10px;
+    line-height: 1.7;
+  }
+}
+
+@media (min-width: 1180px) {
+  .side-note { width: 340px; }
+  .side-note h1 { font-size: 30px; }
+}
+
+/* 横屏手机：压缩场景高度，保证可玩区 */
+@media (max-height: 560px) {
+  .shop-scene { height: 128px; }
+  .stage { height: 220px; }
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="phone" id="phone">
+    <header class="topbar" id="topbar"></header>
+    <main class="screen" id="screen" aria-live="polite"></main>
+    <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+  </div>
+
+  <aside class="side-note">
+    <h1>街角时光修理店</h1>
+    <p class="side-sub">治愈系轻经营 · 碎片化叙事 · H5 试玩版</p>
+    <ul class="side-list">
+      <li><b>修复</b>：擦拭、上胶、拼接、亮灯、打磨，五种工序随机组合</li>
+      <li><b>奇遇</b>：客人随机到店，对话选择决定解锁的故事</li>
+      <li><b>装扮</b>：门头、柜台、墙面、地面、灯光、摆件六个槽位</li>
+      <li><b>收集</b>：故事图鉴、成就、每日任务与签到</li>
+      <li><b>存档</b>：进度自动保存在本机浏览器（localStorage）</li>
+    </ul>
+    <p class="side-tip">提示：本页为纯前端 Demo，双击 index.html 即可离线运行，也可直接静态托管。</p>
+  </aside>
+</div>
+
+<div class="modal-layer" id="modalLayer" hidden></div>
+
+<script>
+/* ==========================================================
+   街角时光修理店 · 数据配置
+   依据《街角时光修理店-完整游戏策划案》整理
+   - 旧物与五道工序（擦拭 / 上胶 / 拼接 / 亮灯 / 打磨）
+   - 客人奇遇与故事图鉴
+   - 小店装扮六槽位
+   - 成就 / 每日任务 / 签到
+   ========================================================== */
+
+var DATA = (function () {
+  'use strict';
+
+  /* ---------------- 店铺等级 ---------------- */
+  var SHOP_LEVELS = [
+    { lv: 1, name: '租来的角落', exp: 0, desc: '一张桌子，一盏灯，和门口那块写了三遍的招牌。' },
+    { lv: 2, name: '老街拐角', exp: 300, desc: '开始有人记得这里有家修东西的小店。' },
+    { lv: 3, name: '有窗的小店', exp: 800, desc: '有了窗，下午的光能落到柜台上。' },
+    { lv: 4, name: '二层小楼', exp: 1600, desc: '楼上堆旧物，楼下修日子。' },
+    { lv: 5, name: '街角时光', exp: 2800, desc: '修的不是东西，是被时间磨钝的那点念想。' }
+  ];
+
+  /* ---------------- 工序定义 ---------------- */
+  var STEP_META = {
+    wipe: { name: '擦拭', icon: '🧽', tip: '按住并来回拖动，擦掉表面的锈与灰' },
+    glue: { name: '上胶', icon: '🧴', tip: '按顺序点掉每一处裂缝，把碎片粘回去' },
+    puzzle: { name: '拼接', icon: '🧩', tip: '拖动碎片，放回它本来的位置' },
+    light: { name: '亮灯', icon: '💡', tip: '按亮起的顺序点击灯泡，校准线路' },
+    polish: { name: '打磨', icon: '✨', tip: '在圆圈里来回摩擦，让它重新发亮' }
+  };
+
+  /* ---------------- 旧物 ---------------- */
+  var ITEMS = [
+    { id: 'radio', name: '老式收音机', emoji: '📻', steps: ['wipe', 'glue', 'light'], coin: 42, exp: 26, guest: 'chenbo', story: 'st_radio' },
+    { id: 'watch', name: '停摆的机械表', emoji: '⌚', steps: ['wipe', 'puzzle', 'polish'], coin: 50, exp: 30, guest: 'chenbo', story: 'st_watch' },
+    { id: 'bear', name: '掉了一只耳朵的布偶熊', emoji: '🧸', steps: ['wipe', 'glue', 'polish'], coin: 38, exp: 24, guest: 'xiaoyu', story: 'st_bear' },
+    { id: 'cup', name: '裂了口的搪瓷杯', emoji: '☕', steps: ['wipe', 'glue', 'polish'], coin: 34, exp: 22, guest: 'azhen', story: 'st_cup' },
+    { id: 'lamp', name: '铜制台灯', emoji: '💡', steps: ['wipe', 'light', 'polish'], coin: 56, exp: 34, guest: 'laozhou', story: 'st_lamp' },
+    { id: 'frame', name: '空的旧相框', emoji: '🖼️', steps: ['wipe', 'puzzle', 'light'], coin: 46, exp: 28, guest: 'sujie', story: 'st_frame' },
+    { id: 'guitar', name: '断了弦的吉他', emoji: '🎸', steps: ['wipe', 'puzzle', 'polish'], coin: 60, exp: 36, guest: 'xiaoman', story: 'st_guitar' },
+    { id: 'frog', name: '铁皮青蛙', emoji: '🐸', steps: ['wipe', 'glue', 'light'], coin: 32, exp: 20, guest: 'linlaoshi', story: 'st_frog' },
+    { id: 'sewing', name: '缝纫机的梭子', emoji: '🪡', steps: ['wipe', 'puzzle', 'glue'], coin: 44, exp: 27, guest: 'wangshifu', story: 'st_sewing' },
+    { id: 'clock', name: '走慢五分钟的闹钟', emoji: '⏰', steps: ['wipe', 'puzzle', 'light'], coin: 48, exp: 29, guest: 'chenbo', story: 'st_clock' },
+    { id: 'record', name: '蒙尘的黑胶唱机', emoji: '🎼', steps: ['wipe', 'glue', 'polish', 'light'], coin: 72, exp: 44, guest: 'silent', story: 'st_record' },
+    { id: 'bell', name: '自行车铃', emoji: '🔔', steps: ['wipe', 'polish', 'light'], coin: 30, exp: 18, guest: 'laozhou', story: 'st_bell' }
+  ];
+
+  /* ---------------- 客人（NPC） ---------------- */
+  /* arc：奇遇对话；每个选项 -> { text: 客人回话, story: 解锁故事id, coin, exp } */
+  var GUESTS = [
+    {
+      id: 'chenbo', name: '陈伯', emoji: '👴', role: '退休钟表匠',
+      line: '“小老板，这块表我修了三十年，最后一次没修好。”',
+      arc: [
+        { text: '“我把它拆开看过，里面有个齿轮磨秃了。”', story: 'st_watch', coin: 30, exp: 20 },
+        { text: '“其实它早就不走了，我只是不想它停在那一刻。”', story: 'st_clock', coin: 24, exp: 16 },
+        { text: '“你留着吧，我这把年纪，用不上表了。”', story: 'st_radio', coin: 18, exp: 12 }
+      ]
+    },
+    {
+      id: 'xiaoyu', name: '小雨', emoji: '👧', role: '高中生',
+      line: '“它是我小时候的，搬家的时候被压扁了一个耳朵。”',
+      arc: [
+        { text: '“能不能修成看不出来的样子？”', story: 'st_bear', coin: 28, exp: 18 },
+        { text: '“留着那只耳朵的疤也行，那才是它。”', story: 'st_scar', coin: 22, exp: 15 },
+        { text: '“我想送给妹妹，她今年三岁。”', story: 'st_sister', coin: 20, exp: 14 }
+      ]
+    },
+    {
+      id: 'azhen', name: '阿珍', emoji: '👩', role: '花店老板娘',
+      line: '“这只杯子是我妈那只，一对里剩下的最后一个。”',
+      arc: [
+        { text: '“补好就行，别弄得太新。”', story: 'st_cup', coin: 26, exp: 17 },
+        { text: '“补一道金边吧，我妈说过残缺也能好看。”', story: 'st_gold', coin: 34, exp: 22 },
+        { text: '“算了，就这样放着吧，我怕它再碎一次。”', story: 'st_hold', coin: 16, exp: 10 }
+      ]
+    },
+    {
+      id: 'laozhou', name: '老周', emoji: '🧔', role: '出租车司机',
+      line: '“夜班跑了十六年，车里就这盏灯陪我最久。”',
+      arc: [
+        { text: '“灯留着，我还能再跑几年。”', story: 'st_lamp', coin: 32, exp: 20 },
+        { text: '“这车要退了，灯我想挂在家里。”', story: 'st_retire', coin: 26, exp: 16 },
+        { text: '“你说，人是不是也跟灯一样，用久了就暗？”', story: 'st_dim', coin: 30, exp: 19 }
+      ]
+    },
+    {
+      id: 'xiaoman', name: '小满', emoji: '🧑', role: '大学生',
+      line: '“我爸的吉他，我偷偷带出来的。他不会弹了。”',
+      arc: [
+        { text: '“我想学会他以前弹的那首歌。”', story: 'st_guitar', coin: 36, exp: 24 },
+        { text: '“其实我更想听他再弹一次。”', story: 'st_song', coin: 28, exp: 18 },
+        { text: '“先修好吧，别的以后再说。”', story: 'st_later', coin: 22, exp: 14 }
+      ]
+    },
+    {
+      id: 'linlaoshi', name: '林老师', emoji: '👩‍🏫', role: '小学语文老师',
+      line: '“这只铁皮青蛙，是我教的第一届学生送的。”',
+      arc: [
+        { text: '“他们现在都三十多了，还有人回来看我。”', story: 'st_frog', coin: 26, exp: 17 },
+        { text: '“我想把它摆在讲台上，下一届也看看。”', story: 'st_class', coin: 24, exp: 16 },
+        { text: '“铁皮都锈了，还能修吗？”', story: 'st_rust', coin: 18, exp: 12 }
+      ]
+    },
+    {
+      id: 'sujie', name: '苏姐', emoji: '👩‍🦰', role: '照相馆老板',
+      line: '“相框空了十年，照片我一张也没敢放进去。”',
+      arc: [
+        { text: '“帮我把框修好，我要放一张新的。”', story: 'st_frame', coin: 30, exp: 20 },
+        { text: '“算了，空着也挺好，像个念想。”', story: 'st_empty', coin: 20, exp: 13 },
+        { text: '“你有没有过那种，不敢看的东西？”', story: 'st_afraid', coin: 34, exp: 22 }
+      ]
+    },
+    {
+      id: 'wangshifu', name: '王师傅', emoji: '👨‍🔧', role: '街口修鞋匠',
+      line: '“我这台缝纫机的梭子，断了三年了，一直没舍得换。”',
+      arc: [
+        { text: '“换新的当然快，可它跟我一起老了。”', story: 'st_sewing', coin: 30, exp: 20 },
+        { text: '“你修好了，我请你吃街口那家面。”', story: 'st_noodle', coin: 24, exp: 16 },
+        { text: '“现在没人补鞋了，修好也是摆着。”', story: 'st_nobody', coin: 22, exp: 14 }
+      ]
+    },
+    {
+      id: 'silent', name: '沉默的客人', emoji: '🕶️', role: '不说话的客人',
+      line: '他只是把唱机放在柜台上，留下一张纸条：「修好那天，我会再来。」',
+      arc: [
+        { text: '照着纸条做，什么也别问', story: 'st_record', coin: 46, exp: 30 },
+        { text: '追出去问他一句话', story: 'st_chase', coin: 34, exp: 22 },
+        { text: '把唱机先收进柜台下面', story: 'st_under', coin: 26, exp: 17 }
+      ]
+    },
+    {
+      id: 'jiujiu', name: '舅舅', emoji: '👨', role: '把小店留给你的人',
+      line: '“这店我开了十一年，招牌写错了三个字，一直没改。”',
+      arc: [
+        { text: '“那就不改了，错着才像家。”', story: 'st_sign', coin: 40, exp: 26 },
+        { text: '“舅舅，你当年为什么走？”', story: 'st_leave', coin: 44, exp: 30 },
+        { text: '“我先把招牌擦干净吧。”', story: 'st_wipe', coin: 28, exp: 18 }
+      ]
+    }
+  ];
+
+  /* ---------------- 故事图鉴 ---------------- */
+  var STORIES = [
+    { id: 'st_radio', no: 'No.001', title: '只剩下半台的收音机', npc: '陈伯', type: 'normal', quote: '“修好了也没台了。”', text: '陈伯的收音机只剩一个频道还有声音，是天气预报。他说老伴生前每天听，听到“明天转晴”就去晒被子。修好那天他坐了很久，没开。' },
+    { id: 'st_watch', no: 'No.002', title: '停在四点十七分', npc: '陈伯', type: 'normal', quote: '“那天我女儿出生。”', text: '表停在凌晨四点十七分。陈伯说那是女儿出生的时间，他守在外面，看了无数次手表。表修好了，他反而把指针拨回去，让它再停一次。' },
+    { id: 'st_bear', no: 'No.003', title: '一只耳朵的熊', npc: '小雨', type: 'normal', quote: '“它陪我等过很多人。”', text: '熊的耳朵补好了，缝线藏在内侧。小雨抱走前小声说：小时候爸妈吵架，她就抱着这只熊坐楼梯间，等谁先出来叫她。' },
+    { id: 'st_scar', no: 'No.004', title: '留着疤的那只熊', npc: '小雨', type: 'normal', quote: '“疤也是它的。”', text: '她说不要修得太完美，缝痕留下。走的时候她把熊举起来对着灯看，说这样才认得出是哪一只。' },
+    { id: 'st_sister', no: 'No.005', title: '传给妹妹的熊', npc: '小雨', type: 'normal', quote: '“她三岁，比我那时候勇敢。”', text: '熊要送人了。她在熊肚子里塞了一张纸条，写着自己的名字和电话。她说万一妹妹也怕黑，可以打电话找她。' },
+    { id: 'st_cup', no: 'No.006', title: '一对里的最后一个', npc: '阿珍', type: 'normal', quote: '“另一个是我不小心摔的。”', text: '阿珍的杯子补好了，缺口处留着一道浅浅的痕。她说妈妈那只早就摔了，她哭了整晚。现在这只她要用到老。' },
+    { id: 'st_gold', no: 'No.007', title: '金缮那道线', npc: '阿珍', type: 'rare', quote: '“裂过的地方，可以更亮。”', text: '补上金边的那只杯子，被阿珍摆在花店收银台最显眼的位置。有客人问能不能卖，她说这是非卖品，是她妈的。' },
+    { id: 'st_lamp', no: 'No.008', title: '夜班的车灯', npc: '老周', type: 'normal', quote: '“凌晨三点，整条街只有我这盏亮着。”', text: '老周的台灯修好了，亮度调回原来的暖黄。他说夜班最难熬的不是困，是没人说话，灯亮着就像有人还在。' },
+    { id: 'st_frame', no: 'No.009', title: '空相框', npc: '苏姐', type: 'normal', quote: '“总得先有个地方，照片才敢回来。”', text: '相框修好那天，苏姐带来一张拍立得。照片上是个笑得眯眼的男人，背后写着「2009，我们最好的一年」。' },
+    { id: 'st_guitar', no: 'No.010', title: '断弦', npc: '小满', type: 'normal', quote: '“我爸的手指，现在按不住弦了。”', text: '吉他换了新弦，音准调得比原来低半度。小满说爸爸年轻时在厂里文艺队，最拿手的是《光阴的故事》。' },
+    { id: 'st_frog', no: 'No.011', title: '铁皮青蛙', npc: '林老师', type: 'normal', quote: '“它一蹦，全班就笑。”', text: '发条青蛙修好了，蹦得歪歪扭扭。林老师说当年班上最调皮的男孩送的，那孩子现在开了修车厂，每年教师节发条短信。' },
+    { id: 'st_sewing', no: 'No.012', title: '梭子', npc: '王师傅', type: 'normal', quote: '“补一双鞋，够我抽半包烟。”', text: '梭子修好了，缝纫机又能走线。王师傅说这条街以前有三个修鞋摊，现在只剩他一个，工具都是别人走的时候留下的。' },
+    { id: 'st_clock', no: 'No.013', title: '慢五分钟', npc: '陈伯', type: 'normal', quote: '“迟到五分钟，还能赶得上。”', text: '闹钟修好以后，陈伯还是让它慢五分钟。他说这样每一天都像多赚了五分钟，够他煮一壶茶。' },
+    { id: 'st_bell', no: 'No.014', title: '车铃响了一下', npc: '老周', type: 'normal', quote: '“这铃声，我闺女一听就知道是我。”', text: '自行车铃修好那天，老周在店门口按了两下。他说闺女小时候放学，听见铃就从楼上跑下来，现在她在另一个城市。' },
+    { id: 'st_record', no: 'No.015', title: '唱机里的女声', npc: '沉默的客人', type: 'hidden', quote: '「她唱了三分钟，我记了二十年。」', text: '唱机修好那天，他来了，放了一张没有封套的黑胶。曲子不长，是首老歌。听完他把唱片留下，说这一份已经不需要了。' },
+    { id: 'st_chase', no: 'No.016', title: '追出去的那句话', npc: '沉默的客人', type: 'hidden', quote: '「我想问她，苦不苦。」', text: '他站在门口说了第一句话。原来唱片是他母亲年轻时候录的，家里只剩下这一张。他说完就走进人群，再没出现过。' },
+    { id: 'st_under', no: 'No.017', title: '柜台下面', npc: '沉默的客人', type: 'normal', quote: '「有些东西，等着就好。」', text: '唱机在柜台下面放了两个月。等他再来时，第一句话是「不急，我知道它在」。修好东西的人，其实也是在等自己。' },
+    { id: 'st_sign', no: 'No.018', title: '写错的招牌', npc: '舅舅', type: 'memoir', quote: '「错了三个字，像三个疤。」', text: '舅舅说招牌当年是找人写的，写字的师傅眼花错了几笔。十一年没人提过。他走的时候把招牌留着，说改了就不知道是谁开的店了。' },
+    { id: 'st_leave', no: 'No.019', title: '他为什么走', npc: '舅舅', type: 'memoir', quote: '「修好了别人那么多东西，自己那件修不好。」', text: '舅舅没细说。他只说那年冬天店里没生意，妻子的病要钱，他就走了。现在他把店留给你，说这门手艺不需要天赋，只需要愿意坐下来。' },
+    { id: 'st_wipe', no: 'No.020', title: '擦干净以后', npc: '舅舅', type: 'normal', quote: '「亮一点，人才愿意进来。」', text: '招牌擦干净，木头的纹路露出来，底下一行小字也看清了：「修不好，不收钱」。舅舅说这是他自己刻的，刻了二十年。' },
+    { id: 'st_retire', no: 'No.021', title: '灯带回家', npc: '老周', type: 'normal', quote: '「客厅也有一盏，就还是一样。」', text: '老周把车退了，台灯挂在客厅。他说晚上看电视会开着，那光是跑夜班的味道，家里人嫌昏，他不换。' },
+    { id: 'st_dim', no: 'No.022', title: '人会不会也变暗', npc: '老周', type: 'rare', quote: '「会，但还能被擦亮一次。」', text: '老周说完自己笑了。他说其实灯不是暗了，是灰太厚。他后来每个月都来一趟，什么也不修，坐着喝口水。' },
+    { id: 'st_hold', no: 'No.023', title: '不敢再碎一次', npc: '阿珍', type: 'normal', quote: '「有些东西，修好也不敢用。」', text: '杯子最终留在了花店的架子上，插了一支干花。阿珍说这样它就永远不会再摔了。' },
+    { id: 'st_song', no: 'No.024', title: '再弹一次', npc: '小满', type: 'normal', quote: '「他弹错了两处，我也没纠正。」', text: '小满把吉他带回家，爸爸真的弹了一次，手僵，但前奏是对的。她录了音，说以后要一直留着。' },
+    { id: 'st_later', no: 'No.025', title: '以后再说', npc: '小满', type: 'normal', quote: '「先修好，别的以后再说。」', text: '吉他放在宿舍床头，一年没人碰。她偶尔拨一下，声音空空的。她说总有一天会练的，等她能弹完整首。' },
+    { id: 'st_class', no: 'No.026', title: '讲台上的青蛙', npc: '林老师', type: 'normal', quote: '「今天有人还记得。」', text: '青蛙摆在讲台上，成了她的教具。每届新生都会被它逗笑一次，然后听一段关于「送礼物的人后来怎样了」的故事。' },
+    { id: 'st_rust', no: 'No.027', title: '锈是一种记录', npc: '林老师', type: 'normal', quote: '「锈成这样，说明它被人摸过很多次。」', text: '铁皮上的锈没完全去掉，留在了几处凹痕里。林老师说这是最好看的地方，是她学生的指印。' },
+    { id: 'st_empty', no: 'No.028', title: '空着也挺好', npc: '苏姐', type: 'rare', quote: '「空着，就什么都还在可能里。」', text: '相框修好了，一直空着。她每年正月来擦一次灰，说等哪天她想清楚要放什么，再放。' },
+    { id: 'st_afraid', no: 'No.029', title: '不敢看的东西', npc: '苏姐', type: 'normal', quote: '「小时候的照片，我一张都没留。」', text: '她说完就转移了话题。走之前她补了一句：你这店挺好的，能让人说一些平时不说的话。' },
+    { id: 'st_noodle', no: 'No.030', title: '街口那家面', npc: '王师傅', type: 'normal', quote: '「加两个蛋，我给你留着。」', text: '面是清汤的，上面卧两个荷包蛋。王师傅说这条街要拆了，面馆老板已经七十岁，拆了就不开了。' },
+    { id: 'st_nobody', no: 'No.031', title: '现在没人补鞋了', npc: '王师傅', type: 'normal', quote: '「东西不坏，人不来；东西坏了，人扔了。」', text: '缝纫机修好后摆在了摊位后面，成了招牌。路过的人会停下来问一句这是干什么的，他就讲一遍。' },
+    { id: 'st_bear_note', no: 'No.032', title: '熊肚子里的纸条', npc: '小雨', type: 'hidden', quote: '「姐姐，我叫小雨，你要是怕可以写给我。」', text: '纸条被妹妹发现的时候，她照着号码打了过来。小雨后来把这件事讲给你听，说那是她今年最开心的一通电话。' }
+  ];
+
+  /* ---------------- 装扮：六个槽位 ---------------- */
+  var DECOR_SLOTS = [
+    { id: 'sign', name: '门头', icon: '🪧' },
+    { id: 'counter', name: '柜台', icon: '🧰' },
+    { id: 'wall', name: '墙面', icon: '🧱' },
+    { id: 'floor', name: '地面', icon: '🟫' },
+    { id: 'light', name: '灯光', icon: '💡' },
+    { id: 'prop', name: '摆件', icon: '🪴' }
+  ];
+
+  /* style 用于场景渲染：不同槽位影响不同元素 */
+  var DECOR_PARTS = [
+    /* 门头 */
+    { id: 'sign_0', slot: 'sign', name: '木板手写牌', price: 0, level: 1, icon: '🪧', style: { bg: '#6f4a30', color: '#f6e3c6' } },
+    { id: 'sign_1', slot: 'sign', name: '黄铜招牌', price: 120, level: 1, icon: '🥇', style: { bg: '#b08d4a', color: '#fff8e6' } },
+    { id: 'sign_2', slot: 'sign', name: '暖光吊灯牌', price: 260, level: 2, icon: '🏮', style: { bg: '#8c4b3a', color: '#ffe3b8' } },
+    { id: 'sign_3', slot: 'sign', name: '手写黑板', price: 420, level: 3, icon: '📋', style: { bg: '#3f4a42', color: '#e8f0e4' } },
+
+    /* 柜台 */
+    { id: 'counter_0', slot: 'counter', name: '旧木柜台', price: 0, level: 1, icon: '🧰', style: { bg: '#8a6242', border: '#6f4a30' } },
+    { id: 'counter_1', slot: 'counter', name: '玻璃展柜', price: 150, level: 1, icon: '🔍', style: { bg: '#cfe0e6', border: '#8aa3ad' } },
+    { id: 'counter_2', slot: 'counter', name: '绿绒台面', price: 300, level: 2, icon: '🟩', style: { bg: '#6f8f68', border: '#4f6b49' } },
+    { id: 'counter_3', slot: 'counter', name: '铁艺工作台', price: 520, level: 3, icon: '🛠️', style: { bg: '#7a7f85', border: '#5b6066' } },
+
+    /* 墙面 */
+    { id: 'wall_0', slot: 'wall', name: '斑驳白墙', price: 0, level: 1, icon: '🧱', style: { bg: 'linear-gradient(180deg,#e7d9c2,#dccbb0)' } },
+    { id: 'wall_1', slot: 'wall', name: '老照片墙', price: 130, level: 1, icon: '🖼️', style: { bg: 'linear-gradient(180deg,#e3d3b8,#d3bf9f)' } },
+    { id: 'wall_2', slot: 'wall', name: '藤编挂饰', price: 280, level: 2, icon: '🧺', style: { bg: 'linear-gradient(180deg,#e8dcc0,#d9c9a3)' } },
+    { id: 'wall_3', slot: 'wall', name: '复古钟表墙', price: 480, level: 3, icon: '🕰️', style: { bg: 'linear-gradient(180deg,#d8c7ac,#c3ae8d)' } },
+
+    /* 地面 */
+    { id: 'floor_0', slot: 'floor', name: '水泥地', price: 0, level: 1, icon: '⬜', style: { bg: 'repeating-linear-gradient(90deg,#b6b0a6 0 22px,#ada79d 22px 24px)' } },
+    { id: 'floor_1', slot: 'floor', name: '旧木地板', price: 140, level: 1, icon: '🟫', style: { bg: 'repeating-linear-gradient(90deg,#b08a63 0 22px,#a67f58 22px 24px)' } },
+    { id: 'floor_2', slot: 'floor', name: '花砖地面', price: 290, level: 2, icon: '🔷', style: { bg: 'repeating-linear-gradient(45deg,#cfd8cf 0 14px,#bcc7bc 14px 28px)' } },
+    { id: 'floor_3', slot: 'floor', name: '格子地毯', price: 460, level: 3, icon: '🧶', style: { bg: 'repeating-linear-gradient(0deg,#b9755f 0 12px,#a86753 12px 24px)' } },
+
+    /* 灯光 */
+    { id: 'light_0', slot: 'light', name: '白炽灯', price: 0, level: 1, icon: '🔌', style: { lamp: '💡', glow: false } },
+    { id: 'light_1', slot: 'light', name: '暖黄壁灯', price: 110, level: 1, icon: '🕯️', style: { lamp: '🕯️', glow: true } },
+    { id: 'light_2', slot: 'light', name: '纸灯笼', price: 240, level: 2, icon: '🏮', style: { lamp: '🏮', glow: true } },
+    { id: 'light_3', slot: 'light', name: '霓虹小灯', price: 400, level: 3, icon: '🌈', style: { lamp: '🌈', glow: true } },
+
+    /* 摆件 */
+    { id: 'prop_0', slot: 'prop', name: '空着的台面', price: 0, level: 1, icon: '⬜', style: { props: [] } },
+    { id: 'prop_1', slot: 'prop', name: '老收音机', price: 90, level: 1, icon: '📻', style: { props: ['📻'] } },
+    { id: 'prop_2', slot: 'prop', name: '一盆绿植', price: 180, level: 1, icon: '🪴', style: { props: ['🪴'] } },
+    { id: 'prop_3', slot: 'prop', name: '门口的小猫窝', price: 320, level: 2, icon: '🐈', style: { props: ['🐈', '🧶'] } },
+    { id: 'prop_4', slot: 'prop', name: '一墙旧钟', price: 560, level: 3, icon: '🕰️', style: { props: ['🕰️', '📻', '🪴'] } }
+  ];
+
+  /* ---------------- 成就 ---------------- */
+  var ACHIEVEMENTS = [
+    { id: 'ach_first', name: '开门第一单', icon: '🔧', desc: '完成第一次修复', target: 1, field: 'repairCount' },
+    { id: 'ach_5', name: '手艺人', icon: '🧰', desc: '累计修复 5 件旧物', target: 5, field: 'repairCount' },
+    { id: 'ach_15', name: '老匠人', icon: '🏅', desc: '累计修复 15 件旧物', target: 15, field: 'repairCount' },
+    { id: 'ach_3star', name: '完美主义', icon: '⭐', desc: '累计获得 5 次三星评价', target: 5, field: 'star3Count' },
+    { id: 'ach_story8', name: '故事收藏家', icon: '📚', desc: '解锁 8 个故事', target: 8, field: 'storyCount' },
+    { id: 'ach_story18', name: '街区百晓生', icon: '🗂️', desc: '解锁 18 个故事', target: 18, field: 'storyCount' },
+    { id: 'ach_encounter5', name: '常客', icon: '🚪', desc: '完成 5 次客人奇遇', target: 5, field: 'encounterCount' },
+    { id: 'ach_decor3', name: '装扮新手', icon: '🪴', desc: '更换 3 件店铺陈设', target: 3, field: 'decorChangeCount' },
+    { id: 'ach_lv3', name: '有窗的小店', icon: '🪟', desc: '店铺升到 3 级', target: 3, field: 'shopLevel' },
+    { id: 'ach_sign7', name: '七日之约', icon: '📅', desc: '累计签到 7 天', target: 7, field: 'signinTotal' },
+    { id: 'ach_task10', name: '今日事今日毕', icon: '✅', desc: '累计完成 10 个每日任务', target: 10, field: 'taskDoneCount' },
+    { id: 'ach_coin', name: '细水长流', icon: '🪙', desc: '累计获得 2000 时光币', target: 2000, field: 'coinTotal' }
+  ];
+
+  /* ---------------- 每日任务池 ---------------- */
+  var TASK_POOL = [
+    { id: 't_repair2', text: '今天修好 2 件旧物', field: 'day.repair', target: 2, coin: 50, exp: 20 },
+    { id: 't_repair3', text: '今天修好 3 件旧物', field: 'day.repair', target: 3, coin: 70, exp: 30 },
+    { id: 't_star1', text: '获得 1 次三星评价', field: 'day.star3', target: 1, coin: 45, exp: 18 },
+    { id: 't_enc1', text: '完成 1 次客人奇遇', field: 'day.encounter', target: 1, coin: 40, exp: 16 },
+    { id: 't_enc2', text: '完成 2 次客人奇遇', field: 'day.encounter', target: 2, coin: 65, exp: 26 },
+    { id: 't_decor1', text: '更换 1 件店内陈设', field: 'day.decor', target: 1, coin: 30, exp: 12 },
+    { id: 't_step6', text: '完成 6 道修复工序', field: 'day.step', target: 6, coin: 40, exp: 15 }
+  ];
+
+  /* 签到奖励（7 天循环） */
+  var SIGNIN_REWARDS = [
+    { coin: 30, exp: 10 }, { coin: 40, exp: 12 }, { coin: 50, exp: 15 },
+    { coin: 60, exp: 18 }, { coin: 70, exp: 20 }, { coin: 90, exp: 26 }, { coin: 150, exp: 40 }
+  ];
+
+  /* ---------------- 数值配置 ---------------- */
+  var CONFIG = {
+    energyMax: 8,
+    energyCost: 1,
+    /* 策划案为 3 小时恢复 1 点；试玩版缩短为 10 分钟，便于体验 */
+    energyRestoreMs: 10 * 60 * 1000,
+    signinCoinBonus: 0,
+    encounterCooldownRounds: 1
+  };
+
+  /* 找出某条故事的完整信息 */
+  function storyById(id) {
+    for (var i = 0; i < STORIES.length; i++) if (STORIES[i].id === id) return STORIES[i];
+    return null;
+  }
+  function guestById(id) {
+    for (var i = 0; i < GUESTS.length; i++) if (GUESTS[i].id === id) return GUESTS[i];
+    return null;
+  }
+  function itemById(id) {
+    for (var i = 0; i < ITEMS.length; i++) if (ITEMS[i].id === id) return ITEMS[i];
+    return null;
+  }
+  function partById(id) {
+    for (var i = 0; i < DECOR_PARTS.length; i++) if (DECOR_PARTS[i].id === id) return DECOR_PARTS[i];
+    return null;
+  }
+  function partsBySlot(slot) {
+    return DECOR_PARTS.filter(function (p) { return p.slot === slot; });
+  }
+
+  return {
+    SHOP_LEVELS: SHOP_LEVELS,
+    STEP_META: STEP_META,
+    ITEMS: ITEMS,
+    GUESTS: GUESTS,
+    STORIES: STORIES,
+    DECOR_SLOTS: DECOR_SLOTS,
+    DECOR_PARTS: DECOR_PARTS,
+    ACHIEVEMENTS: ACHIEVEMENTS,
+    TASK_POOL: TASK_POOL,
+    SIGNIN_REWARDS: SIGNIN_REWARDS,
+    CONFIG: CONFIG,
+    storyById: storyById,
+    guestById: guestById,
+    itemById: itemById,
+    partById: partById,
+    partsBySlot: partsBySlot
+  };
+})();
+
+</script>
+<script>
+/* ==========================================================
+   街角时光修理店 · 存档与数值（localStorage）
+   ========================================================== */
+
+var Store = (function () {
+  'use strict';
+
+  var KEY = 'streetCornerRepairShop.save.v1';
+
+  var state = null;
+  var listeners = [];
+
+  /* ---------------- 工具 ---------------- */
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function dateStr(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function nowTs() { return Date.now(); }
+
+  function safeGet(k) {
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function safeSet(k, v) {
+    try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; }
+  }
+
+  /* ---------------- 默认存档 ---------------- */
+  function defaultDecor() {
+    var owned = {}, equipped = {};
+    DATA.DECOR_SLOTS.forEach(function (s) {
+      var parts = DATA.partsBySlot(s.id);
+      owned[s.id] = [parts[0].id];
+      equipped[s.id] = parts[0].id;
+    });
+    return { owned: owned, equipped: equipped };
+  }
+
+  function defaultDay() {
+    return {
+      date: dateStr(),
+      repair: 0,
+      star3: 0,
+      encounter: 0,
+      decor: 0,
+      step: 0,
+      tasks: [],
+      claimed: []
+    };
+  }
+
+  function defaults() {
+    var dec = defaultDecor();
+    return {
+      version: 1,
+      createdAt: nowTs(),
+      updatedAt: nowTs(),
+      coin: 120,
+      coinTotal: 120,
+      exp: 0,
+      shopLevel: 1,
+      energy: DATA.CONFIG.energyMax,
+      energyAt: nowTs(),
+      repairCount: 0,
+      star3Count: 0,
+      encounterCount: 0,
+      decorChangeCount: 0,
+      taskDoneCount: 0,
+      signinTotal: 0,
+      signinStreak: 0,
+      signinLast: '',
+      signinClaimed: [],
+      storyUnlocked: [],
+      storyRead: [],
+      achievements: {},
+      decorOwned: dec.owned,
+      decorEquipped: dec.equipped,
+      guestSeen: {},
+      day: defaultDay(),
+      settings: { sound: true, seenGuide: false }
+    };
+  }
+
+  /* ---------------- 读写 ---------------- */
+  function normalize(s) {
+    var d = defaults();
+    if (!s || typeof s !== 'object') return d;
+    for (var k in d) {
+      if (Object.prototype.hasOwnProperty.call(d, k)) {
+        if (typeof s[k] === 'undefined' || s[k] === null) s[k] = d[k];
+      }
+    }
+    /* 补全新增槽位 */
+    DATA.DECOR_SLOTS.forEach(function (slot) {
+      if (!s.decorOwned[slot.id] || !s.decorOwned[slot.id].length) {
+        s.decorOwned[slot.id] = [DATA.partsBySlot(slot.id)[0].id];
+      }
+      if (!s.decorEquipped[slot.id]) {
+        s.decorEquipped[slot.id] = s.decorOwned[slot.id][0];
+      }
+    });
+    if (!Array.isArray(s.storyUnlocked)) s.storyUnlocked = [];
+    if (!Array.isArray(s.signinClaimed)) s.signinClaimed = [];
+    if (!s.day || typeof s.day !== 'object') s.day = defaultDay();
+    return s;
+  }
+
+  function load() {
+    var raw = safeGet(KEY);
+    var parsed = null;
+    if (raw) {
+      try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+    }
+    state = normalize(parsed);
+    rollDay();
+    rollEnergy();
+    save();
+    return state;
+  }
+
+  function save() {
+    state.updatedAt = nowTs();
+    var ok = safeSet(KEY, JSON.stringify(state));
+    notify();
+    return ok;
+  }
+
+  function reset() {
+    state = defaults();
+    save();
+    notify();
+  }
+
+  function get() { return state; }
+
+  function onChange(fn) { listeners.push(fn); }
+  function notify() {
+    for (var i = 0; i < listeners.length; i++) {
+      try { listeners[i](state); } catch (e) { /* ignore */ }
+    }
+  }
+
+  /* ---------------- 跨日与体力 ---------------- */
+  function rollDay() {
+    var t = dateStr();
+    if (state.day.date !== t) {
+      state.day = defaultDay();
+      /* 连续签到中断判定 */
+      if (state.signinLast) {
+        var y = new Date();
+        y.setDate(y.getDate() - 1);
+        if (state.signinLast !== dateStr(y)) state.signinStreak = 0;
+      }
+    }
+    /* 清理超过 7 天的签到记录 */
+    state.signinClaimed = state.signinClaimed.filter(function (d) {
+      var today = new Date(t + 'T00:00:00');
+      var dd = new Date(d + 'T00:00:00');
+      return (today.getTime() - dd.getTime()) / 86400000 < 7;
+    });
+  }
+
+  function rollEnergy() {
+    var max = DATA.CONFIG.energyMax;
+    if (state.energy > max) state.energy = max;
+    if (state.energy >= max) { state.energyAt = nowTs(); return; }
+    var gap = DATA.CONFIG.energyRestoreMs;
+    var elapsed = nowTs() - state.energyAt;
+    if (elapsed < 0) { state.energyAt = nowTs(); return; }
+    var gain = Math.floor(elapsed / gap);
+    if (gain > 0) {
+      state.energy = Math.min(max, state.energy + gain);
+      state.energyAt = state.energyAt + gain * gap;
+      if (state.energy >= max) state.energyAt = nowTs();
+      save();
+    }
+  }
+
+  /* 距离下一点体力的剩余毫秒 */
+  function energyCountdown() {
+    if (state.energy >= DATA.CONFIG.energyMax) return 0;
+    var gap = DATA.CONFIG.energyRestoreMs;
+    var rest = gap - ((nowTs() - state.energyAt) % gap);
+    return Math.max(0, rest);
+  }
+
+  /* ---------------- 货币与经验 ---------------- */
+  function addCoin(n) {
+    n = Math.round(n || 0);
+    state.coin += n;
+    if (n > 0) state.coinTotal += n;
+    if (state.coin < 0) state.coin = 0;
+    save();
+  }
+
+  function addExp(n) {
+    var before = state.shopLevel;
+    state.exp += Math.max(0, Math.round(n || 0));
+    var lv = 1;
+    for (var i = 0; i < DATA.SHOP_LEVELS.length; i++) {
+      if (state.exp >= DATA.SHOP_LEVELS[i].exp) lv = DATA.SHOP_LEVELS[i].lv;
+    }
+    state.shopLevel = lv;
+    save();
+    return state.shopLevel > before;
+  }
+
+  function levelInfo() {
+    var cur = DATA.SHOP_LEVELS[state.shopLevel - 1] || DATA.SHOP_LEVELS[0];
+    var next = DATA.SHOP_LEVELS[state.shopLevel] || null;
+    var from = cur.exp;
+    var to = next ? next.exp : cur.exp;
+    var pct = next ? Math.min(100, ((state.exp - from) / (to - from)) * 100) : 100;
+    return {
+      lv: cur.lv, name: cur.name, desc: cur.desc,
+      next: next, pct: pct,
+      need: next ? Math.max(0, to - state.exp) : 0
+    };
+  }
+
+  function spendCoin(n) {
+    if (state.coin < n) return false;
+    state.coin -= n;
+    save();
+    return true;
+  }
+
+  /* ---------------- 体力 ---------------- */
+  function hasEnergy() { return state.energy >= DATA.CONFIG.energyCost; }
+  function useEnergy() {
+    rollEnergy();
+    if (state.energy < DATA.CONFIG.energyCost) return false;
+    state.energy -= DATA.CONFIG.energyCost;
+    if (state.energy === DATA.CONFIG.energyMax - DATA.CONFIG.energyCost) state.energyAt = nowTs();
+    save();
+    return true;
+  }
+
+  /* ---------------- 计数与字段 ---------------- */
+  function getField(path) {
+    var parts = path.split('.');
+    var o = state;
+    for (var i = 0; i < parts.length; i++) {
+      if (o === null || typeof o === 'undefined') return 0;
+      o = o[parts[i]];
+    }
+    return typeof o === 'number' ? o : (o || 0);
+  }
+
+  function bumpDay(field, n) {
+    state.day[field] = (state.day[field] || 0) + (n || 1);
+  }
+
+  /* ---------------- 故事 ---------------- */
+  function unlockStory(id) {
+    if (!id) return false;
+    if (!DATA.storyById(id)) return false;
+    if (state.storyUnlocked.indexOf(id) >= 0) return false;
+    state.storyUnlocked.push(id);
+    save();
+    return true;
+  }
+  function markStoryRead(id) {
+    if (state.storyRead.indexOf(id) < 0) {
+      state.storyRead.push(id);
+      save();
+    }
+  }
+  function storyCount() { return state.storyUnlocked.length; }
+
+  /* ---------------- 装扮 ---------------- */
+  function ownsPart(id) {
+    var p = DATA.partById(id);
+    if (!p) return false;
+    var arr = state.decorOwned[p.slot] || [];
+    return arr.indexOf(id) >= 0;
+  }
+  function equipPart(id) {
+    var p = DATA.partById(id);
+    if (!p) return { ok: false, msg: '没有这件陈设' };
+    if (!ownsPart(id)) return { ok: false, msg: '还没有这件陈设' };
+    if (state.decorEquipped[p.slot] === id) return { ok: false, msg: '已经摆在店里了' };
+    state.decorEquipped[p.slot] = id;
+    state.decorChangeCount += 1;
+    bumpDay('decor', 1);
+    save();
+    return { ok: true, msg: '摆好了' };
+  }
+  function buyPart(id) {
+    var p = DATA.partById(id);
+    if (!p) return { ok: false, msg: '没有这件陈设' };
+    if (ownsPart(id)) return { ok: false, msg: '已经拥有了' };
+    if (state.shopLevel < p.level) return { ok: false, msg: '需要店铺 ' + p.level + ' 级' };
+    if (state.coin < p.price) return { ok: false, msg: '时光币不够' };
+    state.coin -= p.price;
+    if (!state.decorOwned[p.slot]) state.decorOwned[p.slot] = [];
+    state.decorOwned[p.slot].push(id);
+    state.decorEquipped[p.slot] = id;
+    state.decorChangeCount += 1;
+    bumpDay('decor', 1);
+    save();
+    return { ok: true, msg: '已买下并摆好' };
+  }
+
+  /* ---------------- 签到 ---------------- */
+  function todaySigned() {
+    return state.signinLast === dateStr();
+  }
+  function doSignin() {
+    if (todaySigned()) return { ok: false, msg: '今天已经签到过了' };
+    var y = new Date();
+    y.setDate(y.getDate() - 1);
+    if (state.signinLast === dateStr(y)) state.signinStreak += 1;
+    else state.signinStreak = 1;
+    state.signinLast = dateStr();
+    state.signinTotal += 1;
+    state.signinClaimed.push(dateStr());
+    var idx = (state.signinStreak - 1) % DATA.SIGNIN_REWARDS.length;
+    var r = DATA.SIGNIN_REWARDS[idx];
+    addCoin(r.coin);
+    addExp(r.exp);
+    save();
+    return { ok: true, coin: r.coin, exp: r.exp, streak: state.signinStreak };
+  }
+
+  /* ---------------- 每日任务 ---------------- */
+  function ensureTasks() {
+    if (state.day.tasks && state.day.tasks.length) return state.day.tasks;
+    var pool = DATA.TASK_POOL.slice();
+    /* 简单洗牌后取 3 个 */
+    for (var i = pool.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+    }
+    state.day.tasks = pool.slice(0, 3).map(function (t) { return t.id; });
+    save();
+    return state.day.tasks;
+  }
+
+  function taskById(id) {
+    for (var i = 0; i < DATA.TASK_POOL.length; i++) if (DATA.TASK_POOL[i].id === id) return DATA.TASK_POOL[i];
+    return null;
+  }
+
+  function taskProgress(task) {
+    var cur = getField(task.field);
+    return Math.min(cur, task.target);
+  }
+
+  function claimTask(id) {
+    var t = taskById(id);
+    if (!t) return { ok: false, msg: '任务不存在' };
+    if (state.day.claimed.indexOf(id) >= 0) return { ok: false, msg: '已经领过了' };
+    if (taskProgress(t) < t.target) return { ok: false, msg: '还没完成' };
+    state.day.claimed.push(id);
+    state.taskDoneCount += 1;
+    addCoin(t.coin);
+    addExp(t.exp);
+    save();
+    return { ok: true, coin: t.coin, exp: t.exp };
+  }
+
+  /* ---------------- 成就 ---------------- */
+  function checkAchievements() {
+    var newly = [];
+    DATA.ACHIEVEMENTS.forEach(function (a) {
+      if (state.achievements[a.id]) return;
+      if (getField(a.field) >= a.target) {
+        state.achievements[a.id] = nowTs();
+        newly.push(a);
+      }
+    });
+    if (newly.length) save();
+    return newly;
+  }
+
+  /* ---------------- 修复结算 ---------------- */
+  function finishRepair(item, score, stars) {
+    var ratio = score / 100;
+    var coin = Math.round(item.coin * (0.6 + 0.4 * ratio) + stars * 6);
+    var exp = Math.round(item.exp * (0.6 + 0.4 * ratio));
+    state.repairCount += 1;
+    if (stars >= 3) state.star3Count += 1;
+    bumpDay('repair', 1);
+    if (stars >= 3) bumpDay('star3', 1);
+    bumpDay('step', (item.steps && item.steps.length) || 0);
+    addCoin(coin);
+    var leveled = addExp(exp);
+    var newStory = unlockStory(item.story);
+    save();
+    var achs = checkAchievements();
+    return {
+      coin: coin, exp: exp, stars: stars, leveled: leveled,
+      newStory: newStory, achievements: achs
+    };
+  }
+
+  /* ---------------- 客人奇遇 ---------------- */
+  function recordEncounter(guestId, choice) {
+    state.encounterCount += 1;
+    bumpDay('encounter', 1);
+    state.guestSeen[guestId] = (state.guestSeen[guestId] || 0) + 1;
+    addCoin(choice.coin || 0);
+    addExp(choice.exp || 0);
+    var newStory = unlockStory(choice.story);
+    save();
+    var achs = checkAchievements();
+    return { newStory: newStory, achievements: achs };
+  }
+
+  /* 找一个还有未解锁故事的客人；都解锁完了就随机 */
+  function pickGuest(seed) {
+    var pool = DATA.GUESTS.slice();
+    var fresh = pool.filter(function (g) {
+      return g.arc.some(function (c) { return state.storyUnlocked.indexOf(c.story) < 0; });
+    });
+    var list = fresh.length ? fresh : pool;
+    var i = typeof seed === 'number' ? seed % list.length : Math.floor(Math.random() * list.length);
+    return list[i];
+  }
+
+  /* 所有故事都已解锁时，补充解锁一条"街坊来访"故事 */
+  function unlockExtraStory() {
+    var cands = DATA.STORIES.filter(function (s) {
+      return state.storyUnlocked.indexOf(s.id) < 0;
+    });
+    if (!cands.length) return null;
+    var s = cands[Math.floor(Math.random() * cands.length)];
+    state.storyUnlocked.push(s.id);
+    save();
+    return s;
+  }
+
+  return {
+    load: load, save: save, reset: reset, get: get, onChange: onChange,
+    dateStr: dateStr,
+    rollDay: rollDay, rollEnergy: rollEnergy, energyCountdown: energyCountdown,
+    addCoin: addCoin, addExp: addExp, spendCoin: spendCoin, levelInfo: levelInfo,
+    hasEnergy: hasEnergy, useEnergy: useEnergy,
+    getField: getField,
+    unlockStory: unlockStory, markStoryRead: markStoryRead, storyCount: storyCount,
+    ownsPart: ownsPart, equipPart: equipPart, buyPart: buyPart,
+    todaySigned: todaySigned, doSignin: doSignin,
+    ensureTasks: ensureTasks, taskProgress: taskProgress, claimTask: claimTask, taskById: taskById,
+    checkAchievements: checkAchievements,
+    finishRepair: finishRepair, recordEncounter: recordEncounter,
+    pickGuest: pickGuest, unlockExtraStory: unlockExtraStory
+  };
+})();
+
+</script>
+<script>
+/* ==========================================================
+   街角时光修理店 · 修复玩法引擎
+   五道工序：擦拭(wipe) / 上胶(glue) / 拼接(puzzle) / 亮灯(light) / 打磨(polish)
+   全部为原生 DOM + Pointer Events，鼠标与触屏通用
+   ========================================================== */
+
+var Repair = (function () {
+  'use strict';
+
+  var cur = null;
+
+  /* ---------------- 小工具 ---------------- */
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function dist(x1, y1, x2, y2) { return Math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2)); }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function el(cls, extra) {
+    var d = document.createElement('div');
+    d.className = cls + ' step-el';
+    if (extra) for (var k in extra) d.style[k] = extra[k];
+    return d;
+  }
+
+  function runCleanups() {
+    if (!cur || !cur.cleanups) return;
+    for (var i = 0; i < cur.cleanups.length; i++) {
+      try { cur.cleanups[i](); } catch (e) { /* ignore */ }
+    }
+    cur.cleanups = [];
+  }
+
+  function clearStepEls(stage) {
+    var els = stage.querySelectorAll('.step-el');
+    for (var i = els.length - 1; i >= 0; i--) {
+      if (els[i].parentNode) els[i].parentNode.removeChild(els[i]);
+    }
+    stage.classList.remove('stage-puzzle');
+  }
+
+  function setHint(stage, text) {
+    var h = stage.querySelector('.hint');
+    if (!h) {
+      h = document.createElement('div');
+      h.className = 'hint';
+      stage.appendChild(h);
+    }
+    h.textContent = text;
+  }
+
+  function emitProgress(frac) {
+    if (!cur || !cur.cb.onProgress) return;
+    var total = cur.steps.length;
+    var p = (cur.idx + clamp(frac, 0, 1)) / total * 100;
+    cur.cb.onProgress(clamp(p, 0, 100));
+  }
+
+  /* ---------------- 生命周期 ---------------- */
+  function stop() {
+    if (!cur) return;
+    runCleanups();
+    for (var i = 0; i < cur.timers.length; i++) clearTimeout(cur.timers[i]);
+    if (cur.stage) clearStepEls(cur.stage);
+    cur = null;
+  }
+
+  function start(item, stage, cb) {
+    stop();
+    cb = cb || {};
+    cur = {
+      item: item,
+      stage: stage,
+      cb: cb,
+      steps: item.steps.slice(),
+      idx: 0,
+      scores: [],
+      timers: [],
+      cleanups: [],
+      finished: false
+    };
+    stage.classList.remove('done');
+    var hint = stage.querySelector('.hint');
+    if (hint) hint.textContent = '';
+    clearStepEls(stage);
+    if (cb.onStepChange) cb.onStepChange(0, cur.steps.length, DATA.STEP_META[cur.steps[0]]);
+    emitProgress(0);
+    cur.timers.push(setTimeout(runStep, 240));
+  }
+
+  function runStep() {
+    if (!cur) return;
+    clearStepEls(cur.stage);
+    var type = cur.steps[cur.idx];
+    emitProgress(0);
+    if (type === 'wipe') stepWipe();
+    else if (type === 'glue') stepGlue();
+    else if (type === 'puzzle') stepPuzzle();
+    else if (type === 'light') stepLight();
+    else if (type === 'polish') stepPolish();
+    else stepWipe();
+  }
+
+  function stepDone(score) {
+    if (!cur || cur.finished) return;
+    runCleanups();
+    cur.scores.push(clamp(Math.round(score), 0, 100));
+    cur.idx += 1;
+    clearStepEls(cur.stage);
+    var hint = cur.stage.querySelector('.hint');
+    if (hint) hint.textContent = '好了';
+    if (cur.idx >= cur.steps.length) {
+      emitProgress(1);
+      finish();
+    } else {
+      emitProgress(0);
+      if (cur.cb.onStepChange) cur.cb.onStepChange(cur.idx, cur.steps.length, DATA.STEP_META[cur.steps[cur.idx]]);
+      if (cur.cb.onStepDone) cur.cb.onStepDone(cur.scores[cur.scores.length - 1]);
+      cur.timers.push(setTimeout(runStep, 380));
+    }
+  }
+
+  function finish() {
+    if (!cur) return;
+    cur.finished = true;
+    var sum = 0;
+    for (var i = 0; i < cur.scores.length; i++) sum += cur.scores[i];
+    var avg = cur.scores.length ? sum / cur.scores.length : 0;
+    var stars = avg >= 92 ? 3 : (avg >= 78 ? 2 : 1);
+    var result = {
+      score: Math.round(avg),
+      stars: stars,
+      stepScores: cur.scores.slice(),
+      item: cur.item
+    };
+    cur.stage.classList.add('done');
+    var hint = cur.stage.querySelector('.hint');
+    if (hint) hint.textContent = '修好了';
+    if (cur.cb.onFinish) cur.cb.onFinish(result);
+  }
+
+  /* ==========================================================
+     1. 擦拭：按住拖动清除污渍
+     ========================================================== */
+  function stepWipe() {
+    var stage = cur.stage;
+    var W = stage.clientWidth;
+    var H = stage.clientHeight;
+    var total = 11;
+    var dots = [];
+    var removed = 0;
+    var t0 = Date.now();
+    var ended = false;
+
+    setHint(stage, '按住并来回拖动，擦掉表面的锈与灰');
+
+    for (var i = 0; i < total; i++) {
+      var size = rand(26, 46);
+      var left = rand(W * 0.14, W * 0.86 - size);
+      var top = rand(H * 0.18, H * 0.78 - size);
+      var d = el('dot', {
+        width: size + 'px',
+        height: size + 'px',
+        left: left + 'px',
+        top: top + 'px'
+      });
+      stage.appendChild(d);
+      dots.push({ el: d, cx: left + size / 2, cy: top + size / 2, r: size / 2, gone: false });
+    }
+
+    function localPoint(e) {
+      var r = stage.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function rub(p) {
+      if (ended) return;
+      var touched = false;
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        if (d.gone) continue;
+        if (dist(p.x, p.y, d.cx, d.cy) < d.r + 14) {
+          d.gone = true;
+          d.el.classList.add('gone');
+          removed += 1;
+          touched = true;
+        }
+      }
+      if (touched) {
+        emitProgress(removed / total);
+        if (removed >= total) {
+          ended = true;
+          var sec = (Date.now() - t0) / 1000;
+          var target = total * 0.62;
+          var score = 100 - Math.min(20, Math.max(0, (sec - target) * 2.2));
+          cur.timers.push(setTimeout(function () { stepDone(score); }, 240));
+        }
+      }
+    }
+
+    function onDown(e) {
+      e.preventDefault();
+      rub(localPoint(e));
+    }
+    function onMove(e) {
+      if (e.buttons === 0 && e.pointerType === 'mouse') return;
+      rub(localPoint(e));
+    }
+
+    stage.addEventListener('pointerdown', onDown);
+    stage.addEventListener('pointermove', onMove);
+    cur.cleanups.push(function () {
+      stage.removeEventListener('pointerdown', onDown);
+      stage.removeEventListener('pointermove', onMove);
+    });
+  }
+
+  /* ==========================================================
+     2. 上胶：按顺序点掉每一处裂缝
+     ========================================================== */
+  function stepGlue() {
+    var stage = cur.stage;
+    var W = stage.clientWidth;
+    var H = stage.clientHeight;
+    var t0 = Date.now();
+    var layout = shuffle([
+      [0.34, 0.32], [0.64, 0.30], [0.48, 0.48],
+      [0.28, 0.62], [0.68, 0.60], [0.50, 0.24], [0.40, 0.72]
+    ]);
+    var n = 5;
+    var spots = [];
+    var next = 0;
+    var mistakes = 0;
+    var ended = false;
+
+    setHint(stage, '按 1 → 2 → 3 的顺序点掉裂缝，把碎处粘回去');
+
+    for (var i = 0; i < n; i++) {
+      var cx = W * layout[i][0];
+      var cy = H * layout[i][1];
+      var c = el('crack', { left: cx + 'px', top: cy + 'px' });
+      c.textContent = String(i + 1);
+      c.dataset.order = String(i);
+      stage.appendChild(c);
+      spots.push(c);
+    }
+
+    function paint() {
+      for (var i = 0; i < spots.length; i++) {
+        spots[i].style.opacity = (i < next) ? '0.45' : (i === next ? '1' : '0.62');
+      }
+    }
+    paint();
+
+    function onClick(e) {
+      if (ended) return;
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains('crack')) return;
+      var order = parseInt(t.dataset.order, 10);
+      if (order === next) {
+        t.classList.add('glued');
+        next += 1;
+        emitProgress(next / n);
+        paint();
+        if (next >= n) {
+          ended = true;
+          var sec = (Date.now() - t0) / 1000;
+          var score = 100 - mistakes * 9 - Math.min(12, Math.max(0, (sec - n * 1.1) * 1.6));
+          cur.timers.push(setTimeout(function () { stepDone(score); }, 240));
+        }
+      } else if (order > next) {
+        mistakes += 1;
+        t.style.transform = 'scale(1.22)';
+        setTimeout(function () { t.style.transform = ''; }, 140);
+      }
+    }
+
+    stage.addEventListener('pointerdown', onClick);
+    cur.cleanups.push(function () { stage.removeEventListener('pointerdown', onClick); });
+  }
+
+  /* ==========================================================
+     3. 拼接：拖动碎片回原位
+     ========================================================== */
+  function stepPuzzle() {
+    var stage = cur.stage;
+    var W = stage.clientWidth;
+    var H = stage.clientHeight;
+    var t0 = Date.now();
+    var symbols = ['◆', '▲', '●', '■'];
+    var slotPos = [
+      [W * 0.31, H * 0.30],
+      [W * 0.69, H * 0.30],
+      [W * 0.31, H * 0.60],
+      [W * 0.69, H * 0.60]
+    ];
+    var startPos = shuffle([
+      [W * 0.17, H * 0.86],
+      [W * 0.39, H * 0.86],
+      [W * 0.61, H * 0.86],
+      [W * 0.83, H * 0.86]
+    ]);
+    var done = 0;
+    var mistakes = 0;
+    var ended = false;
+
+    stage.classList.add('stage-puzzle');
+    setHint(stage, '把碎片拖回相同符号的位置');
+
+    var slots = [];
+    var pieces = [];
+
+    for (var i = 0; i < 4; i++) {
+      var s = el('slot', { left: slotPos[i][0] + 'px', top: slotPos[i][1] + 'px' });
+      s.textContent = symbols[i];
+      stage.appendChild(s);
+      slots.push(s);
+    }
+
+    function bindPiece(piece, idx) {
+      piece.addEventListener('pointerdown', function (e) {
+        if (ended || piece.classList.contains('placed')) return;
+        e.preventDefault();
+        var px = parseFloat(piece.style.left);
+        var py = parseFloat(piece.style.top);
+        var sx = e.clientX;
+        var sy = e.clientY;
+        piece.classList.add('dragging');
+        if (piece.setPointerCapture) {
+          try { piece.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        }
+
+        function mv(ev) {
+          piece.style.left = (px + ev.clientX - sx) + 'px';
+          piece.style.top = (py + ev.clientY - sy) + 'px';
+        }
+        function up() {
+          piece.removeEventListener('pointermove', mv);
+          piece.removeEventListener('pointerup', up);
+          piece.removeEventListener('pointercancel', up);
+          piece.classList.remove('dragging');
+          if (ended) return;
+          var cx = parseFloat(piece.style.left);
+          var cy = parseFloat(piece.style.top);
+          if (dist(cx, cy, slotPos[idx][0], slotPos[idx][1]) < 52) {
+            piece.style.left = slotPos[idx][0] + 'px';
+            piece.style.top = slotPos[idx][1] + 'px';
+            piece.classList.add('placed');
+            slots[idx].style.borderColor = 'rgba(124,154,118,.9)';
+            slots[idx].style.background = 'rgba(214,232,205,.55)';
+            done += 1;
+            emitProgress(done / 4);
+            if (done >= 4) {
+              ended = true;
+              var sec = (Date.now() - t0) / 1000;
+              var score = 100 - mistakes * 10 - Math.min(12, Math.max(0, (sec - 7) * 1.8));
+              cur.timers.push(setTimeout(function () { stepDone(score); }, 260));
+            }
+          } else {
+            mistakes += 1;
+            piece.style.left = px + 'px';
+            piece.style.top = py + 'px';
+          }
+        }
+        piece.addEventListener('pointermove', mv);
+        piece.addEventListener('pointerup', up);
+        piece.addEventListener('pointercancel', up);
+      });
+    }
+
+    for (var j = 0; j < 4; j++) {
+      var p = el('piece', { left: startPos[j][0] + 'px', top: startPos[j][1] + 'px' });
+      p.textContent = symbols[j];
+      stage.appendChild(p);
+      pieces.push(p);
+      bindPiece(p, j);
+    }
+  }
+
+  /* ==========================================================
+     4. 亮灯：按亮起的顺序点击灯泡
+     ========================================================== */
+  function stepLight() {
+    var stage = cur.stage;
+    var H = stage.clientHeight;
+    var t0 = Date.now();
+    var count = 3;
+    var len = 5;
+    var seq = [];
+    for (var i = 0; i < len; i++) {
+      var v = Math.floor(Math.random() * count);
+      if (i > 0 && v === seq[i - 1]) v = (v + 1) % count;
+      seq.push(v);
+    }
+    var pos = 0;
+    var mistakes = 0;
+    var ended = false;
+
+    setHint(stage, '校准线路：点亮起的那一盏');
+
+    var wrap = el('bulbs', { top: (H * 0.46) + 'px' });
+    stage.appendChild(wrap);
+    var bulbs = [];
+    for (var k = 0; k < count; k++) {
+      var b = document.createElement('div');
+      b.className = 'bulb step-el';
+      b.textContent = '💡';
+      b.dataset.idx = String(k);
+      wrap.appendChild(b);
+      bulbs.push(b);
+    }
+
+    function refresh() {
+      for (var i = 0; i < bulbs.length; i++) {
+        if (i === seq[pos]) bulbs[i].classList.add('on');
+        else bulbs[i].classList.remove('on');
+      }
+    }
+    refresh();
+
+    function onClick(e) {
+      if (ended) return;
+      var t = e.target;
+      if (!t || !t.classList || !t.classList.contains('bulb')) return;
+      var idx = parseInt(t.dataset.idx, 10);
+      if (idx === seq[pos]) {
+        pos += 1;
+        emitProgress(pos / len);
+        if (pos >= len) {
+          ended = true;
+          var sec = (Date.now() - t0) / 1000;
+          var score = 100 - mistakes * 9 - Math.min(12, Math.max(0, (sec - len * 0.9) * 1.8));
+          for (var m = 0; m < bulbs.length; m++) bulbs[m].classList.add('on');
+          cur.timers.push(setTimeout(function () { stepDone(score); }, 300));
+        } else {
+          refresh();
+        }
+      } else {
+        mistakes += 1;
+        t.style.transform = 'scale(0.9)';
+        setTimeout(function () { t.style.transform = ''; }, 130);
+        refresh();
+      }
+    }
+
+    stage.addEventListener('pointerdown', onClick);
+    cur.cleanups.push(function () { stage.removeEventListener('pointerdown', onClick); });
+  }
+
+  /* ==========================================================
+     5. 打磨：在圆内来回摩擦
+     ========================================================== */
+  function stepPolish() {
+    var stage = cur.stage;
+    var t0 = Date.now();
+    var target = 1300;
+    var acc = 0;
+    var lastPt = null;
+    var ended = false;
+
+    setHint(stage, '在圈里来回摩擦，让它重新发亮');
+
+    var zone = el('polish-zone');
+    zone.textContent = '按住来回摩擦';
+    stage.appendChild(zone);
+    var ring = el('polish-ring');
+    stage.appendChild(ring);
+
+    function localPoint(e) {
+      var r = stage.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function move(e) {
+      if (ended) return;
+      var p = localPoint(e);
+      if (lastPt) {
+        var d = dist(p.x, p.y, lastPt.x, lastPt.y);
+        if (d > 1 && d < 90) acc += d;
+      }
+      lastPt = p;
+      var frac = clamp(acc / target, 0, 1);
+      ring.style.opacity = String(0.55 * frac + 0.1);
+      zone.style.borderColor = 'rgba(217,140,74,' + (0.35 + frac * 0.6) + ')';
+      emitProgress(frac);
+      if (acc >= target) {
+        ended = true;
+        var sec = (Date.now() - t0) / 1000;
+        var score = 100 - Math.min(16, Math.max(0, (sec - 4.2) * 2));
+        cur.timers.push(setTimeout(function () { stepDone(score); }, 250));
+      }
+    }
+
+    function down(e) {
+      e.preventDefault();
+      lastPt = localPoint(e);
+    }
+    function up() { lastPt = null; }
+
+    stage.addEventListener('pointerdown', down);
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointerleave', up);
+    cur.cleanups.push(function () {
+      stage.removeEventListener('pointerdown', down);
+      stage.removeEventListener('pointermove', move);
+      stage.removeEventListener('pointerup', up);
+      stage.removeEventListener('pointerleave', up);
+    });
+  }
+
+  return { start: start, stop: stop };
+})();
+
+</script>
+<script>
+/* ==========================================================
+   街角时光修理店 · 界面与交互
+   ========================================================== */
+
+var App = (function () {
+  'use strict';
+
+  var screenEl, topbarEl, tabbarEl, modalEl;
+  var view = 'home';
+  var decorSlot = 'sign';
+  var storyFilter = 'all';
+  var currentItem = null;
+  var repairRunning = false;
+  var ticker = null;
+
+  /* ---------------- 基础工具 ---------------- */
+  function esc(s) {
+    s = s == null ? '' : String(s);
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function $(sel) { return document.querySelector(sel); }
+  function S() { return Store.get(); }
+
+  var STARS = function (n) {
+    var out = '';
+    for (var i = 1; i <= 3; i++) {
+      out += '<span class="' + (i <= n ? '' : 'off') + '">★</span>';
+    }
+    return out;
+  };
+
+  /* ---------------- 提示 ---------------- */
+  function ensureToastWrap() {
+    var w = document.getElementById('toastWrap');
+    if (!w) {
+      w = document.createElement('div');
+      w.className = 'toast-wrap';
+      w.id = 'toastWrap';
+      document.body.appendChild(w);
+    }
+    return w;
+  }
+
+  function toast(text, ms) {
+    var w = ensureToastWrap();
+    var t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = text;
+    w.appendChild(t);
+    setTimeout(function () {
+      t.style.transition = 'opacity .3s, transform .3s';
+      t.style.opacity = '0';
+      t.style.transform = 'translateY(-6px)';
+      setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 320);
+    }, ms || 1700);
+  }
+
+  /* ---------------- 弹窗 ---------------- */
+  function openModal(inner, opts) {
+    opts = opts || {};
+    modalEl.innerHTML = '<div class="modal">' + inner + '</div>';
+    modalEl.hidden = false;
+    modalEl.dataset.dismiss = opts.dismiss === false ? '0' : '1';
+  }
+  function closeModal() {
+    modalEl.hidden = true;
+    modalEl.innerHTML = '';
+  }
+
+  /* ---------------- 顶栏 / 导航 ---------------- */
+  function updateTopbar() {
+    var s = S();
+    var lv = Store.levelInfo();
+    var c = document.getElementById('tbCoin');
+    var en = document.getElementById('tbEnergy');
+    var lvEl = document.getElementById('tbLv');
+    if (c) c.textContent = String(s.coin);
+    if (en) en.textContent = String(s.energy);
+    if (lvEl) lvEl.textContent = 'Lv.' + lv.lv + ' · ' + lv.name;
+  }
+
+  function renderTopbar() {
+    var s = S();
+    var lv = Store.levelInfo();
+    topbarEl.innerHTML =
+      '<div class="tb-shop"><b>街角时光修理店</b><span id="tbLv">Lv.' + lv.lv + ' · ' + esc(lv.name) + '</span></div>' +
+      '<span class="pill coin">🪙 <b id="tbCoin">' + s.coin + '</b></span>' +
+      '<span class="pill energy">⚡ <b id="tbEnergy">' + s.energy + '</b>/' + DATA.CONFIG.energyMax + '</span>';
+  }
+
+  var TABS = [
+    { id: 'home', name: '店铺', icon: '🏠' },
+    { id: 'bench', name: '修理台', icon: '🔧' },
+    { id: 'decor', name: '装扮', icon: '🪴' },
+    { id: 'collection', name: '图鉴', icon: '📖' },
+    { id: 'daily', name: '今日', icon: '📅' }
+  ];
+
+  function renderTabs() {
+    var s = S();
+    var claimable = countClaimable();
+    var html = '';
+    for (var i = 0; i < TABS.length; i++) {
+      var t = TABS[i];
+      var on = (view === t.id) || (view === 'repair' && t.id === 'bench');
+      html += '<button data-act="nav" data-view="' + t.id + '" class="' + (on ? 'on' : '') + '">' +
+        '<span class="ico">' + t.icon + '</span>' + t.name;
+      if (t.id === 'daily' && claimable > 0) html += '<span class="badge">' + claimable + '</span>';
+      if (t.id === 'daily' && !s.signinClaimedState && Store.todaySigned() === false) { /* noop */ }
+      html += '</button>';
+    }
+    tabbarEl.innerHTML = html;
+  }
+
+  function countClaimable() {
+    var s = S();
+    var ids = Store.ensureTasks();
+    var n = 0;
+    for (var i = 0; i < ids.length; i++) {
+      if (s.day.claimed.indexOf(ids[i]) >= 0) continue;
+      var t = Store.taskById(ids[i]);
+      if (t && Store.taskProgress(t) >= t.target) n += 1;
+    }
+    if (!Store.todaySigned()) n += 1;
+    return n;
+  }
+
+  /* ---------------- 场景 ---------------- */
+  function partStyle(slot) {
+    var id = S().decorEquipped[slot];
+    var p = DATA.partById(id);
+    return p ? (p.style || {}) : {};
+  }
+
+  function sceneHtml() {
+    var s = S();
+    var lv = Store.levelInfo();
+    var sign = partStyle('sign');
+    var counter = partStyle('counter');
+    var wall = partStyle('wall');
+    var floor = partStyle('floor');
+    var light = partStyle('light');
+    var prop = partStyle('prop');
+
+    var props = (prop.props || []).slice(0, 3);
+    var propHtml = '';
+    for (var i = 0; i < props.length; i++) {
+      propHtml += '<div class="scene-prop p' + (i + 1) + '">' + esc(props[i]) + '</div>';
+    }
+
+    var signStyle = 'background:' + (sign.bg || '#6f4a30') + ';color:' + (sign.color || '#f6e3c6') + ';';
+    var counterStyle = 'background:' + (counter.bg || '#8a6242') + ';border-color:' + (counter.border || '#6f4a30') + ';';
+    var wallStyle = 'background:' + (wall.bg || 'linear-gradient(180deg,#e7d9c2,#dccbb0)') + ';';
+    var floorStyle = 'background:' + (floor.bg || 'repeating-linear-gradient(90deg,#b08a63 0 22px,#a67f58 22px 24px)') + ';';
+
+    return '<div class="shop-scene">' +
+      '<div class="scene-wall" style="' + wallStyle + '"></div>' +
+      '<div class="scene-floor" style="' + floorStyle + '"></div>' +
+      '<div class="scene-sign" style="' + signStyle + '">街 角 时 光</div>' +
+      '<div class="scene-window"></div>' +
+      '<div class="scene-lamp' + (light.glow ? ' on' : '') + '">' + esc(light.lamp || '💡') + '</div>' +
+      '<div class="scene-counter" style="' + counterStyle + '"></div>' +
+      propHtml +
+      '<div class="scene-plaque">Lv.' + lv.lv + ' · ' + esc(lv.name) + '</div>' +
+      '</div>';
+  }
+
+  /* ---------------- 首页 ---------------- */
+  function dailyGuests() {
+    var d = new Date();
+    var seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    var pool = DATA.GUESTS.slice();
+    var out = [];
+    for (var i = 0; i < 3 && pool.length; i++) {
+      var idx = (seed * (i + 3) + i * 7) % pool.length;
+      out.push(pool.splice(idx, 1)[0]);
+    }
+    return out;
+  }
+
+  function guestDone(g) {
+    for (var i = 0; i < g.arc.length; i++) {
+      if (S().storyUnlocked.indexOf(g.arc[i].story) < 0) return false;
+    }
+    return true;
+  }
+
+  function homeHtml() {
+    var s = S();
+    var lv = Store.levelInfo();
+    var guests = dailyGuests();
+    var html = sceneHtml();
+
+    html += '<div class="shop-stats">' +
+      '<div class="stat"><b>' + s.repairCount + '</b><span>修好的旧物</span></div>' +
+      '<div class="stat"><b>' + s.storyUnlocked.length + '</b><span>故事碎片</span></div>' +
+      '<div class="stat"><b>' + s.signinStreak + '</b><span>连续签到</span></div>' +
+      '</div>';
+
+    /* 店级进度 */
+    html += '<div class="card">' +
+      '<div class="card-head"><h2>小店成长</h2><span class="more">' + esc(lv.name) + '</span></div>' +
+      '<p class="small muted" style="margin:0 0 6px">' + esc(lv.desc) + '</p>' +
+      '<div class="progress"><b style="width:' + lv.pct.toFixed(1) + '%"></b></div>' +
+      '<p class="tiny muted" style="margin:6px 0 0">' +
+      (lv.next ? ('再获得 ' + lv.need + ' 点经验升到 ' + lv.next.lv + ' 级「' + esc(lv.next.name) + '」') : '已经是最高的店级了') +
+      '</p></div>';
+
+    /* 今日来客 */
+    html += '<div class="section-title">今日来客<span class="aside">点一下听听他们的故事</span></div>';
+    for (var i = 0; i < guests.length; i++) {
+      var g = guests[i];
+      var done = guestDone(g);
+      html += '<div class="guest">' +
+        '<div class="avatar">' + esc(g.emoji) + '</div>' +
+        '<div class="info"><b>' + esc(g.name) + '</b>' +
+        '<span>' + esc(g.role) + ' · ' + esc(g.line.slice(0, 18)) + '…</span>' +
+        '<div class="tags"><span class="tag' + (done ? '' : ' hot') + '">' + (done ? '故事已听完' : '有故事可听') + '</span></div>' +
+        '</div>' +
+        '<button class="btn sm" data-act="encounter" data-id="' + g.id + '">招呼</button>' +
+        '</div>';
+    }
+
+    html += '<div class="row mt8" style="gap:8px">' +
+      '<button class="btn wide" data-act="nav" data-view="bench">开始修理</button>' +
+      '<button class="btn ghost wide" data-act="nav" data-view="daily">今日任务</button>' +
+      '</div>';
+
+    html += '<p class="tiny muted center mt12" style="margin-bottom:0">试玩版：体力每 ' +
+      Math.round(DATA.CONFIG.energyRestoreMs / 60000) + ' 分钟恢复 1 点，进度自动保存在本机。</p>';
+
+    return html;
+  }
+
+  /* ---------------- 修理台 ---------------- */
+  function itemCard(it) {
+    var steps = it.steps.map(function (t) {
+      return '<span class="tag">' + esc(DATA.STEP_META[t].icon + ' ' + DATA.STEP_META[t].name) + '</span>';
+    }).join('');
+    var done = S().storyUnlocked.indexOf(it.story) >= 0;
+    return '<div class="guest">' +
+      '<div class="avatar">' + esc(it.emoji) + '</div>' +
+      '<div class="info"><b>' + esc(it.name) + '</b>' +
+      '<div class="tags">' + steps + '</div>' +
+      '<span style="margin-top:3px">🪙 ' + it.coin + ' · ✨ ' + it.exp + (done ? ' · 故事已收录' : ' · 有新故事') + '</span>' +
+      '</div>' +
+      '<button class="btn sm" data-act="pick-item" data-id="' + it.id + '">修</button>' +
+      '</div>';
+  }
+
+  function benchHtml() {
+    var s = S();
+    var html = '';
+    html += '<div class="card plain">' +
+      '<div class="row"><b>今日体力</b><span class="grow"></span><span class="small muted">⚡ ' + s.energy + ' / ' + DATA.CONFIG.energyMax + '</span></div>' +
+      '<div class="progress"><b style="width:' + (s.energy / DATA.CONFIG.energyMax * 100) + '%"></b></div>' +
+      '<p class="tiny muted" style="margin:6px 0 0">' + (s.energy > 0 ? '每修一件旧物消耗 1 点体力' : '体力用完了，休息一会儿再来') + '</p>' +
+      '</div>';
+
+    html += '<div class="section-title">架上待修的旧物<span class="aside">' + DATA.ITEMS.length + ' 件</span></div>';
+    for (var i = 0; i < DATA.ITEMS.length; i++) {
+      html += itemCard(DATA.ITEMS[i]);
+    }
+    html += '<p class="tiny muted center mt12">修复流程：擦拭 → 上胶 → 拼接 → 亮灯 → 打磨，每件旧物随机组合其中 3～4 道工序。</p>';
+    return html;
+  }
+
+  /* ---------------- 修复过程 ---------------- */
+  function repairHtml(item) {
+    var meta = DATA.STEP_META[item.steps[0]];
+    return '<div class="repair-wrap">' +
+      '<div class="repair-head">' +
+      '<span class="step" id="stepLabel">工序 1/' + item.steps.length + ' · ' + esc(meta.name) + '</span>' +
+      '<span class="grow"></span>' +
+      '<button class="btn soft sm" data-act="abandon">先放着</button>' +
+      '</div>' +
+      '<div class="stage" id="stage">' +
+      '<div class="glow"></div>' +
+      '<div class="item-emoji">' + esc(item.emoji) + '</div>' +
+      '<div class="item-name">' + esc(item.name) + '</div>' +
+      '<div class="hint"></div>' +
+      '</div>' +
+      '<div class="progress"><b id="progBar" style="width:0%"></b></div>' +
+      '<p class="tiny muted center mt8" id="stepTip">' + esc(meta.tip) + '</p>' +
+      '</div>';
+  }
+
+  function startRepair(item) {
+    if (!Store.hasEnergy()) {
+      openModal(
+        '<h3>今天有点累了</h3>' +
+        '<p class="m-sub">体力不够啦</p>' +
+        '<div class="m-body">体力每 ' + Math.round(DATA.CONFIG.energyRestoreMs / 60000) +
+        ' 分钟恢复 1 点。也可以先去看看客人和今日任务。</div>' +
+        '<div class="m-actions"><button class="btn ghost" data-act="close">知道了</button>' +
+        '<button class="btn" data-act="nav" data-view="daily">看今日任务</button></div>'
+      );
+      return;
+    }
+    Store.useEnergy();
+    currentItem = item;
+    view = 'repair';
+    repairRunning = true;
+    screenEl.innerHTML = repairHtml(item);
+    renderTabs();
+    updateTopbar();
+    var stage = document.getElementById('stage');
+    var bar = document.getElementById('progBar');
+    var label = document.getElementById('stepLabel');
+    var tip = document.getElementById('stepTip');
+
+    Repair.start(item, stage, {
+      onStepChange: function (i, total, meta) {
+        label.textContent = '工序 ' + (i + 1) + '/' + total + ' · ' + meta.name;
+        tip.textContent = meta.tip;
+      },
+      onProgress: function (p) {
+        bar.style.width = p.toFixed(1) + '%';
+      },
+      onFinish: function (res) {
+        repairRunning = false;
+        showResult(item, res);
+      }
+    });
+  }
+
+  function showResult(item, res) {
+    var out = Store.finishRepair(item, res.score, res.stars);
+    var stepLine = res.stepScores.map(function (v, i) {
+      var meta = DATA.STEP_META[item.steps[i]];
+      return '<span class="tag">' + esc(meta.name) + ' ' + v + '</span>';
+    }).join(' ');
+
+    var story = DATA.storyById(item.story);
+    var storyBlock = '';
+    if (out.newStory && story) {
+      storyBlock = '<div class="story-dialog" style="margin-top:12px">' +
+        '<div class="tiny muted">' + esc(story.no) + ' · ' + esc(story.npc) + '</div>' +
+        '<b>' + esc(story.title) + '</b><br>' + esc(story.text) + '</div>';
+    } else if (story) {
+      storyBlock = '<p class="tiny muted mt8">这件旧物的故事已经在图鉴里了。</p>';
+    }
+
+    var achBlock = '';
+    if (out.achievements && out.achievements.length) {
+      achBlock = '<div class="card plain mt12" style="margin-bottom:0">' +
+        '<div class="small"><b>达成成就</b></div>' +
+        out.achievements.map(function (a) {
+          return '<div class="tiny">' + esc(a.icon + ' ' + a.name) + ' —— ' + esc(a.desc) + '</div>';
+        }).join('') + '</div>';
+    }
+
+    openModal(
+      '<h3>' + esc(item.name) + ' 修好了</h3>' +
+      '<p class="m-sub">完美度 ' + res.score + ' 分 · ' +
+      (res.stars === 3 ? '几乎看不出修过' : res.stars === 2 ? '修得挺好' : '能用了') + '</p>' +
+      '<div class="result-stars">' + STARS(res.stars) + '</div>' +
+      '<div class="row wrap" style="justify-content:center;gap:4px;margin:8px 0">' + stepLine + '</div>' +
+      '<div class="card plain" style="margin:12px 0 0">' +
+      '<div class="row"><span class="small">时光币</span><span class="grow"></span><b>+' + out.coin + '</b></div>' +
+      '<div class="row mt8"><span class="small">店铺经验</span><span class="grow"></span><b>+' + out.exp + '</b></div>' +
+      (out.leveled ? '<p class="tiny" style="color:#7c9a76;margin:8px 0 0">店铺升级了！</p>' : '') +
+      '</div>' +
+      storyBlock + achBlock +
+      '<div class="m-actions">' +
+      '<button class="btn ghost" data-act="nav" data-view="home">收工</button>' +
+      '<button class="btn" data-act="nav" data-view="bench">再修一件</button>' +
+      '</div>'
+    );
+    updateTopbar();
+    renderTabs();
+  }
+
+  /* ---------------- 客人奇遇 ---------------- */
+  function showEncounter(g) {
+    var html = '<div class="row" style="gap:10px">' +
+      '<div class="avatar" style="font-size:26px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid #e0d3c0">' + esc(g.emoji) + '</div>' +
+      '<div><b>' + esc(g.name) + '</b><div class="tiny muted">' + esc(g.role) + '</div></div>' +
+      '</div>' +
+      '<div class="story-dialog">' + esc(g.line) + '</div>' +
+      '<p class="tiny muted">你打算怎么回应？</p>' +
+      '<div class="choices">';
+    for (var i = 0; i < g.arc.length; i++) {
+      var c = g.arc[i];
+      var st = DATA.storyById(c.story);
+      var owned = S().storyUnlocked.indexOf(c.story) >= 0;
+      html += '<button class="choice" data-act="choice" data-guest="' + g.id + '" data-idx="' + i + '">' +
+        esc(c.text) +
+        '<div class="tiny" style="color:#9c8f81;margin-top:3px">' +
+        (owned ? '这个方向的故事已经听过了' : ('可能会听到「' + esc(st ? st.title : '') + '」')) +
+        '</div></button>';
+    }
+    html += '</div>' +
+      '<div class="m-actions"><button class="btn ghost" data-act="close">下次再说</button></div>';
+    openModal(html);
+  }
+
+  function handleChoice(guestId, idx) {
+    var g = DATA.guestById(guestId);
+    if (!g) return;
+    var choice = g.arc[idx];
+    if (!choice) return;
+
+    var already = S().storyUnlocked.indexOf(choice.story) >= 0;
+    var story = DATA.storyById(choice.story);
+    var out, extraStory = null;
+
+    if (already) {
+      Store.addCoin(10);
+      Store.addExp(5);
+      out = { newStory: false, achievements: Store.checkAchievements() };
+      var allDone = guestDone(g);
+      if (allDone) extraStory = Store.unlockExtraStory();
+    } else {
+      out = Store.recordEncounter(guestId, choice);
+    }
+
+    var mainStory = already ? null : story;
+    var html = '<h3>' + esc(g.name) + ' 走了</h3>' +
+      '<p class="m-sub">' + (already ? '这已经是老朋友了' : '你听到了一段新的故事') + '</p>';
+
+    if (mainStory) {
+      html += '<div class="story-dialog">' +
+        '<div class="tiny muted">' + esc(mainStory.no) + ' · ' + esc(mainStory.type === 'rare' ? '稀有' : (mainStory.type === 'hidden' ? '隐藏' : (mainStory.type === 'memoir' ? '街区回忆录' : '普通'))) + '</div>' +
+        '<b>' + esc(mainStory.title) + '</b>' +
+        '<div class="tiny" style="color:#c07333;margin:4px 0">' + esc(mainStory.quote) + '</div>' +
+        esc(mainStory.text) + '</div>';
+      html += '<div class="row small" style="justify-content:center;gap:12px">' +
+        '<span>🪙 +' + (choice.coin || 0) + '</span><span>✨ +' + (choice.exp || 0) + '</span></div>';
+    } else {
+      html += '<div class="m-body">你陪' + esc(g.name) + '聊了会儿天。' +
+        (extraStory ? ('临走时他讲起一件别的事……<br><b>' + esc(extraStory.title) + '</b><br>' + esc(extraStory.text)) : '这条路的故事你已经全部听过了。') +
+        '</div><div class="row small" style="justify-content:center;gap:12px;margin-top:6px"><span>🪙 +10</span><span>✨ +5</span></div>';
+    }
+
+    if (out.achievements && out.achievements.length) {
+      html += '<div class="card plain mt12" style="margin-bottom:0"><div class="small"><b>达成成就</b></div>' +
+        out.achievements.map(function (a) {
+          return '<div class="tiny">' + esc(a.icon + ' ' + a.name) + '</div>';
+        }).join('') + '</div>';
+    }
+
+    html += '<div class="m-actions"><button class="btn" data-act="close">收下这段故事</button></div>';
+    openModal(html);
+    updateTopbar();
+    renderTabs();
+  }
+
+  /* ---------------- 装扮 ---------------- */
+  function decorHtml() {
+    var s = S();
+    var lv = Store.levelInfo();
+    var html = sceneHtml();
+
+    html += '<div class="section-title">店铺陈设<span class="aside">Lv.' + lv.lv + ' 可解锁更多</span></div>';
+    html += '<div class="decor-rooms">';
+    for (var i = 0; i < DATA.DECOR_SLOTS.length; i++) {
+      var slot = DATA.DECOR_SLOTS[i];
+      var cur = DATA.partById(s.decorEquipped[slot.id]);
+      html += '<div class="slot-card' + (decorSlot === slot.id ? ' open' : '') + '" data-act="decor-slot" data-slot="' + slot.id + '">' +
+        '<div class="ico">' + esc(cur ? cur.icon : slot.icon) + '</div>' +
+        '<div class="lab">' + esc(slot.name) + '</div>' +
+        '<div class="val">' + esc(cur ? cur.name : '未选择') + '</div>' +
+        '</div>';
+    }
+    html += '</div>';
+
+    var parts = DATA.partsBySlot(decorSlot);
+    var slotName = '';
+    for (var k = 0; k < DATA.DECOR_SLOTS.length; k++) if (DATA.DECOR_SLOTS[k].id === decorSlot) slotName = DATA.DECOR_SLOTS[k].name;
+
+    html += '<div class="card mt12"><div class="card-head"><h2>' + esc(slotName) + ' 可选样式</h2>' +
+      '<span class="more">🪙 ' + s.coin + '</span></div>' +
+      '<div class="part-grid">';
+    for (var j = 0; j < parts.length; j++) {
+      var p = parts[j];
+      var owned = Store.ownsPart(p.id);
+      var equipped = s.decorEquipped[decorSlot] === p.id;
+      var locked = s.shopLevel < p.level;
+      var cls = 'part' + (equipped ? ' equipped' : '') + (locked ? ' locked' : '');
+      html += '<div class="' + cls + '" data-act="part" data-id="' + p.id + '">' +
+        '<div class="ico">' + esc(p.icon) + '</div>' +
+        '<div class="nm">' + esc(p.name) + '</div>' +
+        (equipped ? '<div class="pz">已摆放</div>' :
+          owned ? '<div class="pz">点击摆放</div>' :
+            locked ? '<div class="lock">需店铺 ' + p.level + ' 级</div>' :
+              '<div class="pz">🪙 ' + p.price + '</div>') +
+        '</div>';
+    }
+    html += '</div></div>';
+
+    html += '<p class="tiny muted center">换陈设会记录进「装扮」类成就，也是店铺升级的日常之一。</p>';
+    return html;
+  }
+
+  function handlePart(id) {
+    var p = DATA.partById(id);
+    if (!p) return;
+    if (Store.ownsPart(id)) {
+      var r = Store.equipPart(id);
+      toast(r.msg);
+      if (r.ok) {
+        var achs = Store.checkAchievements();
+        achs.forEach(function (a) { toast('成就达成：' + a.name); });
+      }
+    } else {
+      if (S().shopLevel < p.level) { toast('店铺到 ' + p.level + ' 级才能摆这件'); return; }
+      if (S().coin < p.price) { toast('时光币不够，先修几件旧物吧'); return; }
+      var b = Store.buyPart(id);
+      toast(b.msg);
+      if (b.ok) {
+        var a2 = Store.checkAchievements();
+        a2.forEach(function (a) { toast('成就达成：' + a.name); });
+      }
+    }
+    render();
+  }
+
+  /* ---------------- 图鉴 / 成就 ---------------- */
+  var TYPE_NAME = { normal: '普通', rare: '稀有', hidden: '隐藏', memoir: '街区回忆录' };
+
+  function collectionHtml() {
+    var s = S();
+    var total = DATA.STORIES.length;
+    var unlocked = s.storyUnlocked.length;
+
+    var html = '<div class="card plain">' +
+      '<div class="row"><b>故事图鉴</b><span class="grow"></span>' +
+      '<span class="small muted">' + unlocked + ' / ' + total + '</span></div>' +
+      '<div class="progress"><b style="width:' + (unlocked / total * 100).toFixed(1) + '%"></b></div>' +
+      '<p class="tiny muted" style="margin:6px 0 0">修复旧物、听客人说话，故事就会留在店里。</p>' +
+      '</div>';
+
+    html += '<div class="collection-head">';
+    var filters = [['all', '全部'], ['normal', '普通'], ['rare', '稀有'], ['hidden', '隐藏'], ['memoir', '回忆录']];
+    for (var i = 0; i < filters.length; i++) {
+      html += '<button class="chip' + (storyFilter === filters[i][0] ? ' on' : '') + '" data-act="filter" data-type="' + filters[i][0] + '">' + filters[i][1] + '</button>';
+    }
+    html += '</div>';
+
+    var list = DATA.STORIES.filter(function (st) {
+      return storyFilter === 'all' || st.type === storyFilter;
+    });
+    if (!list.length) {
+      html += '<p class="small muted center">这个分类里还没有故事。</p>';
+    } else {
+      html += '<div class="card-grid">';
+      for (var j = 0; j < list.length; j++) {
+        var st = list[j];
+        var got = s.storyUnlocked.indexOf(st.id) >= 0;
+        if (!got) {
+          html += '<div class="story locked"><div class="sno">' + esc(st.no) + '</div>' +
+            '<div class="stitle">？？？</div><div class="squote">还没听到</div></div>';
+        } else {
+          html += '<div class="story' + (st.type === 'rare' || st.type === 'hidden' ? ' rare' : '') + '" data-act="story" data-id="' + st.id + '">' +
+            '<div class="sno">' + esc(st.no) + ' · ' + esc(TYPE_NAME[st.type] || '普通') + '</div>' +
+            '<div class="stitle">' + esc(st.title) + '</div>' +
+            '<div class="squote">' + esc(st.quote) + '</div>' +
+            '<div class="tiny muted" style="margin-top:4px">' + esc(st.npc) + '</div>' +
+            '</div>';
+        }
+      }
+      html += '</div>';
+    }
+
+    /* 成就 */
+    var got = Object.keys(s.achievements || {}).length;
+    html += '<div class="section-title mt12">成就<span class="aside">' + got + ' / ' + DATA.ACHIEVEMENTS.length + '</span></div>';
+    for (var k = 0; k < DATA.ACHIEVEMENTS.length; k++) {
+      var a = DATA.ACHIEVEMENTS[k];
+      var done = !!s.achievements[a.id];
+      var cur = Math.min(Store.getField(a.field), a.target);
+      html += '<div class="ach' + (done ? ' done' : '') + '">' +
+        '<div class="ic">' + esc(done ? a.icon : '🔒') + '</div>' +
+        '<div class="txt"><b>' + esc(a.name) + '</b><span>' + esc(a.desc) + '</span></div>' +
+        '<div class="pg">' + (done ? '已达成' : (cur + '/' + a.target)) + '</div>' +
+        '</div>';
+    }
+    return html;
+  }
+
+  function showStory(id) {
+    var st = DATA.storyById(id);
+    if (!st) return;
+    Store.markStoryRead(id);
+    openModal(
+      '<h3>' + esc(st.title) + '</h3>' +
+      '<p class="m-sub">' + esc(st.no) + ' · ' + esc(TYPE_NAME[st.type] || '普通') + ' · ' + esc(st.npc) + '</p>' +
+      '<div class="story-dialog">' + esc(st.text) + '</div>' +
+      '<p class="small" style="color:#c07333;text-align:center">' + esc(st.quote) + '</p>' +
+      '<div class="m-actions"><button class="btn" data-act="close">合上图鉴</button></div>'
+    );
+  }
+
+  /* ---------------- 今日 ---------------- */
+  function dailyHtml() {
+    var s = S();
+    var html = '';
+
+    /* 签到 */
+    var signed = Store.todaySigned();
+    html += '<div class="card">' +
+      '<div class="card-head"><h2>每日签到</h2><span class="more">连续 ' + s.signinStreak + ' 天</span></div>' +
+      '<div class="signin-grid">';
+    for (var i = 0; i < DATA.SIGNIN_REWARDS.length; i++) {
+      var r = DATA.SIGNIN_REWARDS[i];
+      var idx = s.signinStreak > 0 ? ((s.signinStreak - 1) % 7) : -1;
+      var gotCls = '';
+      var todayCls = '';
+      if (i < idx) gotCls = ' got';
+      if (i === idx) todayCls = ' today';
+      if (signed && i === ((s.signinStreak - 1) % 7)) gotCls = ' got';
+      html += '<div class="si' + gotCls + todayCls + '">' +
+        '<div class="d">第 ' + (i + 1) + ' 天</div>' +
+        '<div class="r">🪙' + r.coin + '</div>' +
+        '</div>';
+    }
+    html += '</div>' +
+      '<button class="btn wide mt12 ' + (signed ? 'soft' : '') + '" data-act="signin" ' + (signed ? 'disabled' : '') + '>' +
+      (signed ? '今天已经签到' : '签到领取') + '</button>' +
+      '</div>';
+
+    /* 任务 */
+    var ids = Store.ensureTasks();
+    html += '<div class="section-title">每日任务<span class="aside">每天 0 点刷新</span></div>';
+    for (var j = 0; j < ids.length; j++) {
+      var t = Store.taskById(ids[j]);
+      if (!t) continue;
+      var cur = Store.taskProgress(t);
+      var claimed = s.day.claimed.indexOf(t.id) >= 0;
+      var done = cur >= t.target;
+      html += '<div class="task' + (done ? ' done' : '') + '">' +
+        '<div class="t-txt"><b>' + esc(t.text) + '</b>' +
+        '<span>' + cur + ' / ' + t.target + ' · 🪙 ' + t.coin + ' · ✨ ' + t.exp + '</span></div>' +
+        (claimed ? '<span class="tiny muted">已领取</span>' :
+          '<button class="btn sm' + (done ? '' : ' soft') + '" data-act="claim-task" data-id="' + t.id + '" ' + (done ? '' : 'disabled') + '>' +
+          (done ? '领取' : '进行中') + '</button>') +
+        '</div>';
+    }
+
+    /* 统计 */
+    html += '<div class="section-title mt12">店里的事</div>';
+    html += '<div class="card plain">' +
+      '<div class="row small"><span>累计修复</span><span class="grow"></span><b>' + s.repairCount + ' 件</b></div>' +
+      '<div class="row small mt8"><span>三星评价</span><span class="grow"></span><b>' + s.star3Count + ' 次</b></div>' +
+      '<div class="row small mt8"><span>客人奇遇</span><span class="grow"></span><b>' + s.encounterCount + ' 次</b></div>' +
+      '<div class="row small mt8"><span>故事碎片</span><span class="grow"></span><b>' + s.storyUnlocked.length + ' 条</b></div>' +
+      '<div class="row small mt8"><span>累计签到</span><span class="grow"></span><b>' + s.signinTotal + ' 天</b></div>' +
+      '<div class="row small mt8"><span>累计时光币</span><span class="grow"></span><b>' + s.coinTotal + '</b></div>' +
+      '</div>';
+
+    html += '<div class="card plain">' +
+      '<div class="row"><b class="small">存档</b><span class="grow"></span>' +
+      '<button class="btn ghost sm" data-act="reset">重新开张</button></div>' +
+      '<p class="tiny muted" style="margin:6px 0 0">进度保存在本机浏览器（localStorage）。清空浏览器数据会一起清掉。</p>' +
+      '</div>';
+
+    return html;
+  }
+
+  function handleSignin() {
+    var r = Store.doSignin();
+    if (!r.ok) { toast(r.msg); return; }
+    var achs = Store.checkAchievements();
+    toast('签到成功：🪙 +' + r.coin + ' · ✨ +' + r.exp);
+    achs.forEach(function (a) { toast('成就达成：' + a.name); });
+    render();
+  }
+
+  function handleClaim(id) {
+    var r = Store.claimTask(id);
+    if (!r.ok) { toast(r.msg); return; }
+    var achs = Store.checkAchievements();
+    toast('任务完成：🪙 +' + r.coin + ' · ✨ +' + r.exp);
+    achs.forEach(function (a) { toast('成就达成：' + a.name); });
+    render();
+  }
+
+  /* ---------------- 渲染与路由 ---------------- */
+  function render() {
+    var s = S();
+    if (view === 'home') screenEl.innerHTML = homeHtml();
+    else if (view === 'bench') screenEl.innerHTML = benchHtml();
+    else if (view === 'decor') screenEl.innerHTML = decorHtml();
+    else if (view === 'collection') screenEl.innerHTML = collectionHtml();
+    else if (view === 'daily') screenEl.innerHTML = dailyHtml();
+    else if (view === 'repair') { /* 舞台由 Repair 接管，不重绘 */ }
+    renderTabs();
+    renderTopbar();
+  }
+
+  function go(v) {
+    if (view === 'repair' && repairRunning) {
+      Repair.stop();
+      repairRunning = false;
+      currentItem = null;
+      toast('先把它放回架子上');
+    }
+    view = v;
+    if (view !== 'repair' && location.hash !== '#' + view) {
+      try { history.replaceState(null, '', '#' + view); } catch (e) { location.hash = view; }
+    }
+    closeModal();
+    render();
+    screenEl.scrollTop = 0;
+  }
+
+  /* ---------------- 事件 ---------------- */
+  function onClick(e) {
+    var t = e.target;
+    while (t && t !== document.body) {
+      if (t.getAttribute && t.getAttribute('data-act')) break;
+      t = t.parentNode;
+    }
+    if (!t || t === document.body || !t.getAttribute) return;
+    var act = t.getAttribute('data-act');
+
+    if (act === 'nav') { go(t.getAttribute('data-view')); return; }
+    if (act === 'close') { closeModal(); return; }
+    if (act === 'pick-item') {
+      var item = DATA.itemById(t.getAttribute('data-id'));
+      if (item) startRepair(item);
+      return;
+    }
+    if (act === 'abandon') {
+      if (repairRunning) {
+        Repair.stop();
+        repairRunning = false;
+        toast('先放着，随时可以回来');
+      }
+      go('bench');
+      return;
+    }
+    if (act === 'encounter') {
+      var g = DATA.guestById(t.getAttribute('data-id'));
+      if (g) showEncounter(g);
+      return;
+    }
+    if (act === 'choice') {
+      handleChoice(t.getAttribute('data-guest'), parseInt(t.getAttribute('data-idx'), 10));
+      return;
+    }
+    if (act === 'decor-slot') {
+      decorSlot = t.getAttribute('data-slot');
+      render();
+      return;
+    }
+    if (act === 'part') { handlePart(t.getAttribute('data-id')); return; }
+    if (act === 'filter') { storyFilter = t.getAttribute('data-type'); render(); return; }
+    if (act === 'story') { showStory(t.getAttribute('data-id')); return; }
+    if (act === 'signin') { handleSignin(); return; }
+    if (act === 'claim-task') { handleClaim(t.getAttribute('data-id')); return; }
+    if (act === 'reset') {
+      openModal(
+        '<h3>重新开张？</h3>' +
+        '<p class="m-sub">这会清空现有存档</p>' +
+        '<div class="m-body">店里的旧物、故事图鉴、成就、装扮和时光币都会回到初始状态，无法恢复。确定要重新开张吗？</div>' +
+        '<div class="m-actions"><button class="btn ghost" data-act="close">取消</button>' +
+        '<button class="btn" data-act="reset-confirm">确认清空</button></div>'
+      );
+      return;
+    }
+    if (act === 'reset-confirm') {
+      Store.reset();
+      closeModal();
+      toast('小店重新开张了');
+      go('home');
+      return;
+    }
+  }
+
+  function onModalClick(e) {
+    if (e.target === modalEl && modalEl.dataset.dismiss !== '0') closeModal();
+  }
+
+  /* ---------------- 定时刷新 ---------------- */
+  function tick() {
+    var before = S().energy;
+    Store.rollEnergy();
+    if (S().energy !== before) {
+      updateTopbar();
+      if (view === 'bench' || view === 'home') render();
+    } else {
+      updateTopbar();
+    }
+    /* 跨日检查 */
+    var t = Store.dateStr();
+    if (S().day.date !== t) {
+      Store.rollDay();
+      Store.ensureTasks();
+      render();
+    }
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function init() {
+    screenEl = document.getElementById('screen');
+    topbarEl = document.getElementById('topbar');
+    tabbarEl = document.getElementById('tabbar');
+    modalEl = document.getElementById('modalLayer');
+
+    Store.load();
+    Store.ensureTasks();
+    Store.checkAchievements();
+    renderTopbar();
+    renderTabs();
+    var startView = (location.hash || '').replace('#', '');
+    var okViews = ['home', 'bench', 'decor', 'collection', 'daily'];
+    go(okViews.indexOf(startView) >= 0 ? startView : 'home');
+
+    document.addEventListener('click', onClick);
+    modalEl.addEventListener('click', onModalClick);
+
+    ticker = setInterval(tick, 5000);
+
+    /* 首次进入的引导 */
+    if (!S().settings.seenGuide && location.search.indexOf('skipguide') < 0) {
+      S().settings.seenGuide = true;
+      Store.save();
+      setTimeout(function () {
+        openModal(
+          '<h3>欢迎来到街角时光修理店</h3>' +
+          '<p class="m-sub">用 90 秒修好一件旧物，换一段值得记住的人生片段</p>' +
+          '<div class="m-body">' +
+          '① 在「修理台」挑一件旧物，按提示完成擦拭 / 上胶 / 拼接 / 亮灯 / 打磨；<br>' +
+          '② 修好的旧物会带回一段「故事」，收进图鉴；<br>' +
+          '③ 在「店铺」接待今日来客，听他们说话，选择你的回应；<br>' +
+          '④ 「装扮」里换门头、柜台、墙地面和灯光，店级越高能换的越多；<br>' +
+          '⑤ 「今日」查看每日任务与签到，进度会自动存在本机。' +
+          '</div>' +
+          '<div class="m-actions"><button class="btn" data-act="close">开门营业</button></div>'
+        );
+      }, 420);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  return { go: go, toast: toast, init: init };
+})();
+
+</script>
+</body>
+</html>
